@@ -302,8 +302,10 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 #igv{position:fixed;inset:0;z-index:50;background:var(--w);color:var(--k);overflow-y:auto;animation:igIn .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes igIn{from{opacity:0;transform:translateY(30px)}}
 #igv[hidden]{display:none}
-.igtop{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #eee}
-.igtop .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px;height:60px;padding:0 16px}
+.igtop{position:sticky;top:0;z-index:2;background:var(--y);border-bottom:0}
+.igtop .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;height:64px;padding:0 clamp(14px,3vw,28px)}
+.igm{display:flex;align-items:center;gap:10px;margin-left:auto;order:3}.igm .lk{font-size:26px;color:var(--p)}.igm small{font-size:12px;font-weight:700;opacity:.7}
+@media(max-width:600px){.igm small,#igUser{display:none}}
 .igtop button{border:0;background:var(--k);color:var(--y);border-radius:999px;padding:10px 16px;font:700 14px Gilroy,Arial,sans-serif;min-height:40px;cursor:pointer;flex:none}
 .igtop b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .igbody{max-width:720px;margin:0 auto;padding:20px 16px 60px}
@@ -344,7 +346,7 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 body.igopen{overflow:hidden}
 </style>
 <div id="igv" hidden role="dialog" aria-modal="true" aria-labelledby="igUser">
-<div class="igtop"><div class="in"><button id="igBack">← Voltar ao site</button><b id="igUser"></b></div></div>
+<div class="igtop"><div class="in"><button id="igBack">← Voltar ao site</button><span class="igm"><span class="lk">Marrek<svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="igc"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#igc)"><rect width="200" height="200" fill="#FF2D87"/><path d="M19.4 83H56.2V116.5A36 36 0 0 1 19.4 83Z" fill="#FFE500"/><path d="M62.8 121.4V88A50.15 50 0 0 1 163.1 88V121.4Z" fill="#fff"/><circle cx="92.1" cy="89.6" r="15.7"/><circle cx="92.1" cy="89.6" r="8.7" fill="#fff"/><path d="M62.8 130.9H220V220H95C72 195 62.8 172 62.8 150Z" fill="#fff"/><path d="M89.2 155.7H220V220H140C112 205 92 182 89.2 155.7Z" fill="#FF2D87"/></g></svg></span><small>Portfólio · Instagram</small></span><b id="igUser"></b></div></div>
 <div class="igbody">
 <div class="ighead"><div class="ph av" id="igAv"></div><div><div class="st" id="igSt"></div></div></div>
 <div class="igbio" id="igBio"></div>
