@@ -201,14 +201,14 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 
 <nav aria-label="Principal"><div class="wrap">
 <a class="lk" href="#topo" id="navLogo" aria-label="Marreko, início">Marrek</a>
-<div class="links"><a href="#servicos">Serviços</a><a href="#redes">Redes sociais</a><a href="#videos">Vídeos</a><a href="#google">Google</a><a href="#sites">Sites</a><a href="#identidades">Logos</a><a href="#sistemas">Sistemas</a></div>
+<div class="links"><a href="#servicos">Serviços</a><a href="#redes">Redes sociais</a><a href="#videos">Vídeos</a><a href="#google">Google</a><a href="#sites">Sites</a><a href="#identidades">Logos</a><a href="#sistemas">Sistemas</a><a href="#quem">Quem somos</a></div>
 <button id="snd" class="nb" aria-pressed="true" aria-label="Som do pato ligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l6 6M22 9l-6 6" style="display:none"/></svg></button>
 <a class="btn b-p" href="#contato">Pedir orçamento</a>
 <button id="burger" class="nb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </div></nav>
 <div id="shade"></div>
 <aside id="menu" aria-label="Menu"><div class="mh">MENU<button id="mclose" class="nb" aria-label="Fechar menu">✕</button></div>
-<a href="#servicos">Serviços</a><a href="#redes">Redes sociais</a><a href="#videos">Vídeos e motions</a><a href="#google">Presença no Google</a><a href="#sites">Sites e landing pages</a><a href="#identidades">Logos e identidades</a><a href="#impressos">Impressos</a><a href="#sistemas">Sistemas sob medida</a><a href="#marcas">Marcas atendidas</a><a href="#porque">Por que nos contratar</a><a href="#contato">Pedir orçamento</a></aside>
+<a href="#servicos">Serviços</a><a href="#redes">Redes sociais</a><a href="#videos">Vídeos e motions</a><a href="#google">Presença no Google</a><a href="#sites">Sites e landing pages</a><a href="#identidades">Logos e identidades</a><a href="#impressos">Impressos</a><a href="#sistemas">Sistemas sob medida</a><a href="#marcas">Marcas atendidas</a><a href="#quem">Quem somos</a><a href="#porque">Por que nos contratar</a><a href="#contato">Pedir orçamento</a></aside>
 
 <style>
 #topo{background:var(--y);padding:clamp(36px,5vw,64px) 0 clamp(36px,5vw,60px)}
@@ -707,6 +707,36 @@ body.igopen{overflow:hidden}
 .wline p{color:var(--mute);margin-top:6px;font-size:15px}
 @media(max-width:760px){.wline{grid-template-columns:1fr;gap:16px}.wline::before{left:36px;right:auto;top:20px;bottom:20px;width:4px;height:auto;transform:scaleY(0);transform-origin:top;background:linear-gradient(180deg,var(--p),var(--y))}.wline.on::before{transform:scaleY(1)}.wline li{flex-direction:row;text-align:left;align-items:center}.wd{flex:none}}
 </style>
+<section id="quem"><div class="wrap qwrap">
+<div class="qduck"><div class="qbubble" id="qSay" aria-live="polite">Quack! Eu sou o Marreko.</div><button type="button" id="qPet" aria-label="Fazer o pato falar"></button></div>
+<div class="qtxt">
+<h2 class="rv">Quem <span class="pk">somos</span>.</h2>
+<p class="rv">A Marreko é uma agência de marketing digital feita para pequenas e médias empresas. Juntamos design, conteúdo, anúncios e tecnologia em um time só, para a sua marca aparecer, ser lembrada e vender mais.</p>
+<p class="rv">Nada de pacote engessado: entendemos o seu negócio e colocamos a mão na massa junto com você.</p>
+<h3 class="qh rv">Como <span class="pk">trabalhamos</span></h3>
+<ol class="qsteps rv"><li><b>1</b><div><strong>Conversa</strong><span>Entendemos o negócio, o público e o objetivo.</span></div></li><li><b>2</b><div><strong>Plano</strong><span>Definimos o que fazer primeiro e onde investir.</span></div></li><li><b>3</b><div><strong>Criação</strong><span>Design, posts, vídeos, sites e anúncios com a cara da marca.</span></div></li><li><b>4</b><div><strong>Acompanhamento</strong><span>Medimos, ajustamos e seguimos crescendo juntos.</span></div></li></ol>
+</div></div></section>
+<style>
+#quem{background:var(--y)}
+.qwrap{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+.qduck{position:relative;display:flex;justify-content:center;padding-top:90px}
+.qduck svg{pointer-events:none;width:min(100%,380px);height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.15))}
+#qPet{all:unset;position:absolute;inset:90px 10% 0;cursor:pointer;border-radius:50%}
+#qPet:focus-visible{outline:3px solid var(--p);outline-offset:4px}
+.qbubble{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--k);color:var(--y);font-weight:800;font-size:clamp(15px,1.4vw,19px);padding:14px 20px;border-radius:22px;max-width:min(92%,340px);text-align:center;line-height:1.25;min-height:1.25em;z-index:2}
+.qbubble::after{content:'';position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);border:12px solid transparent;border-top-color:var(--k);border-bottom:0}
+.qbubble.pop{animation:qpop .35s cubic-bezier(.2,1.5,.3,1)}
+@keyframes qpop{0%{transform:translateX(-50%) scale(.7)}100%{transform:translateX(-50%) scale(1)}}
+.qtxt h2{margin-bottom:16px}.qtxt p{font-size:clamp(16px,1.25vw,19px);max-width:52ch;margin-bottom:12px}
+.qh{font-size:clamp(22px,2.2vw,30px);margin:26px 0 14px}
+.qsteps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qsteps li{background:var(--w);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start;transition:transform .25s}
+.qsteps li:hover{transform:translateY(-4px)}
+.qsteps b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--p);color:var(--w);display:flex;align-items:center;justify-content:center;font-size:16px}
+.qsteps strong{display:block;font-size:17px}.qsteps span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.qwrap{grid-template-columns:1fr}.qduck svg{width:min(70%,280px)}}
+@media(max-width:520px){.qsteps{grid-template-columns:1fr}}
+</style>
 <section id="porque"><div class="wrap">
 <h2 class="rv">Sem burocracia. Com você no <span>dia a dia.</span></h2>
 <ol class="wline rv"><li style="--d:0.3s"><span class="wd"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="wc0"><circle cx="100" cy="100" r="100"/></clipPath><clipPath id="wh0"><polygon points="-20,-40 220,-40 220,121.4 -20,121.4"/></clipPath></defs><g clip-path="url(#wc0)"><rect width="200" height="200" fill="#FF2D87"/><path d="M62.8 130.9H220V220H95C72 195 62.8 172 62.8 150Z" fill="#fff"/><path d="M89.2 155.7H220V220H140C112 205 92 182 89.2 155.7Z" fill="#FF2D87"/><g clip-path="url(#wh0)"><g transform=""><path d="M19.4 83H56.2V116.5A36 36 0 0 1 19.4 83Z" fill="#FFE500"/><path d="M62.8 200V88A50.15 50 0 0 1 163.1 88V200Z" fill="#fff"/><circle cx="92.1" cy="89.6" r="15.7"/><circle cx="92.1" cy="89.6" r="8.7" fill="#fff"/></g></g></g></svg></span><div><h3>Sem <span class="pk">burocracia</span></h3><p>Conversa direta pelo WhatsApp.</p></div></li><li style="--d:0.6499999999999999s"><span class="wd"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="wc1"><circle cx="100" cy="100" r="100"/></clipPath><clipPath id="wh1"><polygon points="-20,-40 220,-40 220,112.5 -20,126.1"/></clipPath></defs><g clip-path="url(#wc1)"><rect width="200" height="200" fill="#000"/><path d="M62.8 130.9H220V220H95C72 195 62.8 172 62.8 150Z" fill="#fff"/><path d="M89.2 155.7H220V220H140C112 205 92 182 89.2 155.7Z" fill="#000"/><g clip-path="url(#wh1)"><g transform="rotate(-15 62.8 121.4)"><path d="M19.4 83H56.2V116.5A36 36 0 0 1 19.4 83Z" fill="#FFE500"/><path d="M62.8 200V88A50.15 50 0 0 1 163.1 88V200Z" fill="#fff"/><circle cx="92.1" cy="89.6" r="15.7"/><circle cx="92.1" cy="89.6" r="8.7" fill="#fff"/></g></g></g></svg></span><div><h3>Sem promessas <span class="pk">vazias</span></h3><p>Trabalho bem feito, acompanhado de perto.</p></div></li><li style="--d:1.0s"><span class="wd"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="wc2"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#wc2)"><rect width="200" height="200" fill="#FF2D87"/><path d="M62.8 130.9H220V220H95C72 195 62.8 172 62.8 150Z" fill="#fff"/><path d="M89.2 155.7H220V220H140C112 205 92 182 89.2 155.7Z" fill="#FF2D87"/><path d="M62.8 121.4V88A50.15 50 0 0 1 163.1 88V121.4Z" fill="#fff"/><circle cx="90" cy="86" r="13"/><circle cx="90" cy="86" r="7" fill="#fff"/><circle cx="136" cy="86" r="13"/><circle cx="136" cy="86" r="7" fill="#fff"/><path d="M90 106c8-9 38-9 46 0c-2 11-11 18-23 18s-21-7-23-18z" fill="#FFE500"/></g></svg></span><div><h3><span class="pk">Junto</span> com você</h3><p>Ajustamos tudo no dia a dia.</p></div></li><li style="--d:1.3499999999999999s"><span class="wd"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="wc3"><circle cx="100" cy="100" r="100"/></clipPath><clipPath id="wh3"><polygon points="-20,-40 220,-40 220,125 -20,109.7"/></clipPath></defs><g clip-path="url(#wc3)"><rect width="200" height="200" fill="#000"/><path d="M62.8 130.9H220V220H95C72 195 62.8 172 62.8 150Z" fill="#fff"/><path d="M89.2 155.7H220V220H140C112 205 92 182 89.2 155.7Z" fill="#000"/><g clip-path="url(#wh3)"><g transform="rotate(17 163.1 121.4)"><path d="M19.4 83H56.2V116.5A36 36 0 0 1 19.4 83Z" fill="#FFE500"/><path d="M62.8 200V88A50.15 50 0 0 1 163.1 88V200Z" fill="#fff"/><circle cx="92.1" cy="89.6" r="15.7"/><circle cx="92.1" cy="89.6" r="8.7" fill="#fff"/></g></g></g></svg></span><div><h3>Vira <span class="pk">indicação</span></h3><p>Cliente feliz indica. É assim que crescemos.</p></div></li></ol>
@@ -923,6 +953,12 @@ $('#mmCard').addEventListener('click',()=>$('#mmCard').classList.toggle('flip'))
 mm.addEventListener('click',e=>{const h=e.target.closest('[data-hex]');if(h){navigator.clipboard&&navigator.clipboard.writeText(h.dataset.hex).catch(()=>{});toast('Cor '+h.dataset.hex+' copiada')}
  const gi=e.target.closest('[data-gi]');if(gi){gOpen('id:'+mm.dataset.k);gShow(+gi.dataset.gi)}});
 addEventListener('keydown',e=>{if(!mm.hidden&&gal.hidden&&e.key==='Escape')mmClose()});
+
+/* quem somos */
+{const q=$('#qPet');addPet(q.parentNode,'beforeend',.7);const say=$('#qSay');const ls=['Quack! Eu sou o Marreko.','Somos uma agência para pequenas e médias empresas.','Design, conteúdo, anúncios e sites: tudo num time só.','Primeiro a gente escuta. Depois faz barulho.','Bora colocar sua marca para jogo?'];let qi=0,qt=null;
+const next=()=>{qi=(qi+1)%ls.length;const t=ls[qi];say.classList.remove('pop');void say.offsetWidth;say.classList.add('pop');let n=0;clearInterval(qt);if(RM){say.textContent=t;return}say.textContent='';qt=setInterval(()=>{say.textContent=t.slice(0,++n);if(n>=t.length)clearInterval(qt)},28)};
+let auto=null;new IntersectionObserver(es=>es.forEach(e=>{clearInterval(auto);if(e.isIntersecting)auto=setInterval(next,3600)})).observe(say);
+q.addEventListener('click',()=>{try{quack()}catch{}next()});}
 
 /* google search demo */
 const gx=[['ótica em itu','Óticas do Carmo','4,8 ★★★★★','(96) · Ótica','site-oticasdocarmoitu.jpg'],['bolo caseiro perto de mim','Canela Bolos Caseiros','4,9 ★★★★★','(128) · Confeitaria','site-canela-bolos-caseiros.jpg']];
