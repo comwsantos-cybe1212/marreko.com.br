@@ -77,6 +77,21 @@ section{padding:clamp(56px,7vw,96px) 0}
 #galI{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;min-width:0}
 @media(max-width:900px){#idGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#igGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#idGrid{grid-template-columns:1fr}.gstage{position:relative}#galP,#galNx{position:absolute;bottom:34px}#galP{left:14px}#galNx{right:14px}}
+
+.pw{position:relative}
+#pVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.cs{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center}
+.cs.l{left:10px}.cs.r{right:10px}.cs[hidden]{display:none}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}.dots i.on{background:#2f8bff}
+#igposts button{position:relative}
+.ico{position:absolute;top:7px;right:7px;width:20px;height:20px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));pointer-events:none}
+
+.vchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.vchips button{border:1.5px solid #d9d2c2;background:transparent;border-radius:999px;padding:8px 16px;font:700 14px Gilroy,Arial,sans-serif;cursor:pointer;color:inherit}
+.vchips button[aria-pressed="true"]{background:var(--k);color:var(--y);border-color:var(--k)}
+.vmore{text-align:center;margin-top:26px}.vmore button[hidden]{display:none}
+.vd[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -160,7 +175,9 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 <style>
 #redes{background:var(--p);color:var(--w)}
 #redes .eb{color:var(--y)}
-#igGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,32px);max-width:1040px;margin:0 auto}
+#igGrid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,2.4vw,30px)}
+#igGrid>div{flex:0 0 calc((100% - 3*clamp(18px,2.4vw,30px))/4);min-width:0}
+@media(max-width:900px){#igGrid>div{flex-basis:calc((100% - clamp(18px,2.4vw,30px))/2)}}
 .ph.lg{background-size:78%!important;background-repeat:no-repeat;background-position:center;background-color:#fff}
 @media(max-width:1000px){#igGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#igGrid{grid-template-columns:1fr}}
@@ -210,7 +227,9 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 <section id="videos"><div class="wrap">
 <div class="sh"><div><p class="eb">Vídeos e motions</p><h2 class="rv">Marca que <span class="pk">se mexe</span> chama mais atenção.</h2></div>
 <p class="rv">Reels, vídeos curtos para anúncios, logos animados e motions para stories. Toque em um vídeo para assistir com som.</p></div>
+<div class="vchips" id="vChips" role="group" aria-label="Filtrar vídeos"></div>
 <div class="g" id="vdGrid"></div>
+<p class="vmore"><button class="btn b-k" id="vMore" type="button"></button></p>
 </div></section>
 
 <style>
@@ -339,7 +358,7 @@ body.igopen{overflow:hidden}
 <div id="igpost" hidden role="dialog" aria-modal="true" aria-label="Post">
 <button class="nv l" id="pPrev" aria-label="Post anterior">‹</button>
 <div class="card"><div class="ph2"><div class="ph av" id="pAv"></div><b id="pUser"></b><button id="pClose">← Voltar ao perfil</button></div>
-<div class="ph big" id="pImg"></div>
+<div class="pw"><div class="ph big" id="pImg"></div><video id="pVid" playsinline controls loop hidden></video><button class="cs l" id="cPrev" aria-label="Imagem anterior">‹</button><button class="cs r" id="cNext" aria-label="Próxima imagem">›</button><div class="dots" id="pDots"></div></div>
 <div class="acts"><button class="lk2" id="pLike" aria-label="Curtir" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5L20 4v8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7z"/></svg></div>
 <div class="txt"><b id="pLikes"></b><p id="pCap"></p></div></div>
 <button class="nv r" id="pNext" aria-label="Próximo post">›</button>
@@ -625,13 +644,15 @@ document.querySelectorAll('#siteGrid .proj').forEach(p=>whenSeen(p,()=>typeIn(p.
 
 /* social profiles */
 const igs=[
+{id:'oticas',ar:'4/5',seg:'Ótica',user:'oticasdocarmoitu',name:'Óticas do Carmo',bio:'Armações | Lentes | Óculos de Sol',bio2:'Cuidando da sua visão com carinho e confiança · Itu - SP',n:31,car:[5,6,4,1,1,1,1,1,1,1,2,3,1,1,1,1,4,2,1,1,1,4,1,1,1,1,1,2,2,4,1],vid:7,hl:['Armações','Óculos de Sol','Infantil','Clipon','Promoções'],cap:['Novidades na loja: venha conferir.','Seu óculos completo com condição especial.','Proteção e estilo para o seu dia.','Passe na loja e faça seu orçamento.']},
 {id:'amorsaude',ar:'4/5',seg:'Clínica · Saúde',user:'amorsaude.freguesiadoo',name:'AmorSaúde Freguesia do Ó',bio:'Consultas e exames com preço acessível',bio2:'Clínica geral · Especialidades · Exames',n:15,hl:['Consultas','Exames','Dicas','Agenda','Equipe'],cap:['Agende sua consulta com especialista.','Cuidar da saúde cabe no seu bolso.','Exames com resultado rápido.','Sua família bem cuidada, perto de casa.']},
 {id:'ladydriver',ar:'4/5',seg:'Mobilidade',user:'ladydriver',name:'LadyDriver',bio:'Transporte por mulheres, para mulheres',bio2:'Corridas seguras · LadyCare · Lady Kiddos',n:15,hl:['Corridas','LadyCare','Kiddos','Motoristas','Dicas'],cap:['Chama uma lady!','Segurança para você e para quem você ama.','Seja dona do seu tempo: dirija com a LadyDriver.','Conforto e cuidado em cada corrida.']},
 {id:'jintur',ar:'1/1',seg:'Turismo e lazer',user:'jintur.lazer',name:'Jin Tur Lazer',bio:'Viagens e lazer que cabem no bolso',bio2:'Pacotes · Passeios · Plano Jin Tur',n:13,hl:['Viagens','Passeios','Plano','App','Dicas'],cap:['Programe seu pacote de viagem com a Jin Tur.','Momentos incríveis com a sua família.','Economize na sua próxima viagem.','Baixe o app e aproveite os benefícios.']},
-{id:'mambo',ar:'4/5',seg:'Bar e pizzaria',user:'mambo.bar',name:'Mambo',bio:'Pizzas artesanais, drinks e boa música',bio2:'Agenda semanal · Double Drink às quintas',n:3,hl:['Agenda','Pizzas','Drinks'],cap:['Confira a programação do fim de semana.','Pizzas artesanais a partir de R$39,90.','Double Drink toda quinta-feira!']},
+{id:'mambo',ar:'4/5',seg:'Bar e pizzaria',user:'mango.restaurante',name:'Mango Restaurante',bio:'Pizzas artesanais, drinks e boa música',bio2:'Agenda semanal · Double Drink às quintas',n:3,hl:['Agenda','Pizzas','Drinks'],cap:['Confira a programação do fim de semana.','Pizzas artesanais a partir de R$39,90.','Double Drink toda quinta-feira!']},
 {id:'telas',ar:'1/1',seg:'Indústria',user:'telasconcordia',name:'Telas Concórdia',bio:'Telas, arames e alambrados',bio2:'Orçamento rápido · Entrega para todo o estado',n:7,hl:['Telas','Arames','Pets','Obras','Orçamento'],cap:['Proteja o que é seu com telas resistentes.','Qualidade que supera expectativas.','Faça seu orçamento com a gente.']},
 {id:'refuturiza',ar:'1/1',seg:'Educação',user:'refuturiza',name:'Refuturiza',bio:'Mais de 1.300 cursos para o seu futuro',bio2:'Cursos online · Empregabilidade · Cashback',n:6,hl:['Cursos','Emprego','App','Cashback','Dicas'],cap:['Invista no seu futuro.','Mais de 1.300 cursos em um só lugar.','Rumo à empregabilidade.']}];
-const igImg=(g,i)=>`img/pf/ig/${g.id}/${String(i%g.n+1).padStart(2,'0')}.jpg`,igAv=g=>`img/pf/ig/${g.id}/av.png`;
+const igImg=(g,i,k=0)=>`img/pf/ig/${g.id}/${String(i%g.n+1).padStart(2,'0')}${k?'_'+(k+1):''}.jpg`,igAv=g=>`img/pf/ig/${g.id}/av.png`;
+const icoC='<svg class="ico" viewBox="0 0 24 24" fill="#fff"><path d="M7 3h12a2 2 0 0 1 2 2v12h-2V5H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>',icoR='<svg class="ico" viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm6 5v8l6-4z"/></svg>';
 const pim=(u,cls='')=>`<div class="ph ${cls}" style="background-image:url(${u})"></div>`;
 $('#igGrid').innerHTML=igs.map(g=>`<div class="rv"><button class="phone" style="--ar:${g.ar}" data-ig="${g.id}" aria-label="Abrir o perfil ${g.name}"><span class="scr"><span class="mh2">${pim(igAv(g),'av lg')}<span><b>@${g.user}</b><small>${g.bio}</small></span></span><span class="mn"><span><b>${g.n}</b>posts</span><span><b>Feed</b>autoral</span><span><b>Design</b>Marreko</span></span><span class="g3">${Array.from({length:g.n>=9?9:Math.max(3,Math.floor(g.n/3)*3)},(_,i)=>pim(igImg(g,i))).join('')}</span></span></button><p class="seg">${g.seg}<small>Toque para abrir</small></p></div>`).join('');
 const igv=$('#igv'),igp=$('#igpost');let cur=null,pi=0,lastFocus=null;
@@ -641,19 +662,26 @@ const openIg=id=>{const g=igs.find(x=>x.id===id);if(!g)return;cur=g;lastFocus=do
  $('#igSt').innerHTML=`<span><b>${g.n}</b>posts</span><span><b>Feed</b>autoral</span><span><b>Design</b>Marreko</span>`;
  $('#igBio').innerHTML=`<b>${esc(g.name)}</b>${esc(g.bio)}<br>${esc(g.bio2)}`;
  $('#igHl').innerHTML=g.hl.map((h,i)=>`<div>${pim(igImg(g,i))}${esc(h)}</div>`).join('');
- $('#igposts').innerHTML=Array.from({length:g.n},(_,i)=>`<button class="ph" data-i="${i}" style="background-image:url(${igImg(g,i)})" aria-label="Abrir post ${i+1}"></button>`).join('');
+ $('#igposts').innerHTML=Array.from({length:g.n},(_,i)=>`<button class="ph" data-i="${i}" style="background-image:url(${igImg(g,i)})" aria-label="Abrir post ${i+1}">${g.vid===i?icoR:(g.car&&g.car[i]>1?icoC:'')}</button>`).join('');
  igv.style.setProperty('--ar',g.ar);igp.style.setProperty('--ar',g.ar);igp.style.setProperty('--arn',g.ar.split('/')[0]/g.ar.split('/')[1]);igv.hidden=false;igv.scrollTop=0;document.body.classList.add('igopen');$('#igBack').focus()};
-const closeIg=()=>{igp.hidden=true;igv.hidden=true;document.body.classList.remove('igopen');cur=null;lastFocus&&lastFocus.focus()};
-const showPost=i=>{pi=(i+cur.n)%cur.n;const g=cur;$('#pAv').style.backgroundImage=`url(${igAv(g)})`;$('#pAv').classList.add('lg');$('#pUser').textContent=g.user;$('#pImg').style.backgroundImage=`url(${igImg(g,pi)})`;$('#pLikes').textContent='Arte criada pela Marreko';$('#pCap').innerHTML=`<b>${esc(g.user)}</b> ${esc(g.cap[pi%g.cap.length])}`;const lk=$('#pLike');lk.classList.remove('on');lk.setAttribute('aria-pressed','false');igp.hidden=false;$('#pClose').focus()};
+const closeIg=()=>{igp.hidden=true;pV.pause();igv.hidden=true;document.body.classList.remove('igopen');cur=null;lastFocus&&lastFocus.focus()};
+let pk=0;const pV=$('#pVid');
+const slide=()=>{const g=cur,nc=(g.car&&g.car[pi])||1;$('#pImg').style.backgroundImage=`url(${igImg(g,pi,pk)})`;
+ const isV=g.vid===pi;pV.hidden=!isV;if(isV){pV.src=`img/pf/ig/${g.id}/${String(pi+1).padStart(2,'0')}.mp4`;pV.poster=igImg(g,pi);pV.play().catch(()=>{})}else{pV.pause();pV.removeAttribute('src')}
+ $('#cPrev').hidden=pk===0;$('#cNext').hidden=pk>=nc-1;$('#pDots').innerHTML=nc>1?Array.from({length:nc},(_,k)=>`<i class="${k===pk?'on':''}"></i>`).join(''):''};
+$('#cPrev').addEventListener('click',e=>{e.stopPropagation();if(pk>0){pk--;slide()}});
+$('#cNext').addEventListener('click',e=>{e.stopPropagation();const nc=(cur.car&&cur.car[pi])||1;if(pk<nc-1){pk++;slide()}});
+{let tx=null;$('.pw').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('.pw').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)<40)return;const nc=(cur.car&&cur.car[pi])||1;if(dx<0&&pk<nc-1){pk++;slide()}else if(dx>0&&pk>0){pk--;slide()}})}
+const showPost=i=>{pi=(i+cur.n)%cur.n;const g=cur;$('#pAv').style.backgroundImage=`url(${igAv(g)})`;$('#pAv').classList.add('lg');$('#pUser').textContent=g.user;pk=0;slide();$('#pLikes').textContent='Arte criada pela Marreko';$('#pCap').innerHTML=`<b>${esc(g.user)}</b> ${esc(g.cap[pi%g.cap.length])}`;const lk=$('#pLike');lk.classList.remove('on');lk.setAttribute('aria-pressed','false');igp.hidden=false;$('#pClose').focus()};
 $('#igGrid>div').insertAdjacentHTML('beforeend','<span class="ighint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2.5v17.2l4.6-4.3 3 6.6 3-1.4-3-6.4 6.3-.4z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg><b><span class="t1">Clique</span><span class="t2">Toque</span> para ver de pertinho</b></span>');
 
 $('#igGrid').addEventListener('click',e=>{const b=e.target.closest('[data-ig]');if(b){history.pushState({ig:b.dataset.ig},'','#perfil-'+b.dataset.ig);openIg(b.dataset.ig)}});
 $('#igBack').addEventListener('click',()=>{if(location.hash.startsWith('#perfil-')&&history.state&&history.state.ig)history.back();else{if(location.hash.startsWith('#perfil-'))history.replaceState(null,'',location.pathname+location.search);closeIg()}});
 $('#igposts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)showPost(+b.dataset.i)});
-$('#pClose').addEventListener('click',()=>{igp.hidden=true});$('#pPrev').addEventListener('click',()=>showPost(pi-1));$('#pNext').addEventListener('click',()=>showPost(pi+1));
-igp.addEventListener('click',e=>{if(e.target===igp)igp.hidden=true});
+$('#pClose').addEventListener('click',()=>{igp.hidden=true;pV.pause()});$('#pPrev').addEventListener('click',()=>showPost(pi-1));$('#pNext').addEventListener('click',()=>showPost(pi+1));
+igp.addEventListener('click',e=>{if(e.target===igp){igp.hidden=true;pV.pause()}});
 $('#pLike').addEventListener('click',e=>{const b=e.currentTarget,on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
-addEventListener('keydown',e=>{if(!igp.hidden){if(e.key==='Escape')igp.hidden=true;if(e.key==='ArrowRight')showPost(pi+1);if(e.key==='ArrowLeft')showPost(pi-1);return}if(!igv.hidden&&e.key==='Escape')$('#igBack').click()});
+addEventListener('keydown',e=>{if(!igp.hidden){if(e.key==='Escape'){igp.hidden=true;pV.pause()}if(e.key==='ArrowRight')showPost(pi+1);if(e.key==='ArrowLeft')showPost(pi-1);return}if(!igv.hidden&&e.key==='Escape')$('#igBack').click()});
 const route=()=>{const m=location.hash.match(/^#perfil-([a-z]+)$/);if(m){if(!cur||cur.id!==m[1])openIg(m[1])}else if(!igv.hidden)closeIg()};
 addEventListener('hashchange',route);addEventListener('popstate',route);route();
 
@@ -683,10 +711,20 @@ const runG=async()=>{let k=0;while(true){const [q,nm,r,c,img]=gx[k++%gx.length];
 whenSeen($('.gm'),runG,.4);
 
 /* videos */
-const vids=[['anuncio-intersticial','Anúncio intersticial','Motion para stories'],['maggenta-brindes','Maggenta Brindes','Motion de produto'],['maggenta-site','Maggenta','Vídeo de site no celular']];
-$('#vdGrid').innerHTML=`<div class="vd out rv"><span class="t">Motion · Marreko</span></div>`+vids.map(([f,t,d],i)=>`<button class="vd rv" data-v="${i}" aria-label="Assistir ${esc(t)} em tela cheia"><video src="vid/${f}.mp4" poster="vid/${f}.jpg" muted loop playsinline preload="metadata"></video><span class="pl"><i></i></span><span class="t">${esc(t)}<small>${esc(d)}</small></span></button>`).join('');
+const vids=[['anuncio-intersticial','Anúncio intersticial','Motion para stories','motion'],['maggenta-brindes','Maggenta Brindes','Motion de produto','maggenta'],['maggenta-site','Maggenta','Vídeo de site no celular','maggenta'],['rl/maggenta-DXU9q5','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DXy30f','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DZGHWN','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DZNELa','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-Dah6Xq','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-Db5rLq','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DbGFIt','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-Dbni3N','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DcR5Kq','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DcbmKC','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DctLmr','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DczB5r','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DdCDy7','Maggenta Brindes','Reels de produto','maggenta'],['rl/gira-Da2gtv','Restaurante Gira Brasil','Reels de restaurante','gira'],['rl/gira-Dah6WT','Restaurante Gira Brasil','Reels de restaurante','gira'],['rl/gira-DasNte','Restaurante Gira Brasil','Reels de restaurante','gira'],['rl/gira-DbAfUP','Restaurante Gira Brasil','Reels de restaurante','gira'],['rl/gira-DbLHJr','Restaurante Gira Brasil','Reels de restaurante','gira'],['rl/stockcar-1','Stock Autoservice','Reels automotivo','stockcar'],['rl/stockcar-2','Stock Autoservice','Reels automotivo','stockcar']];
+const vgrp=[['all','Todos'],['maggenta','Maggenta'],['gira','Gira Brasil'],['stockcar','Stock Autoservice'],['motion','Motions']];
+let vf='all',vOpen=false;const VMAX=7;
+$('#vChips').innerHTML=vgrp.map(([k,t])=>`<button type="button" data-vf="${k}" aria-pressed="${k==='all'}">${t}</button>`).join('');
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!RM)v.play().catch(()=>{});else v.pause()}),{threshold:.5});
-document.querySelectorAll('#vdGrid video').forEach(v=>vo.observe(v));
+const vRender=()=>{let L=vids.map((v,i)=>[v,i]).filter(([v])=>vf==='all'||v[3]===vf);if(vf==='all'){const g={};L.forEach(x=>(g[x[0][3]]=g[x[0][3]]||[]).push(x));const ks=['motion','gira','maggenta','stockcar'];L=[];for(let r=0;ks.some(k=>g[k]&&g[k][r]);r++)ks.forEach(k=>g[k]&&g[k][r]&&L.push(g[k][r]))}const show=vOpen?L:L.slice(0,vf==='all'?VMAX:L.length);
+ $('#vdGrid').querySelectorAll('button.vd').forEach(b=>b.remove());
+ $('#vdGrid').insertAdjacentHTML('beforeend',show.map(([[f,t,d],i])=>`<button class="vd" data-v="${i}" aria-label="Assistir ${esc(t)} em tela cheia"><video src="vid/${f}.mp4" poster="vid/${f}.jpg" muted loop playsinline preload="none"></video><span class="pl"><i></i></span><span class="t">${esc(t)}<small>${esc(d)}</small></span></button>`).join(''));
+ $('#vdGrid .vd.out').hidden=!(vf==='all'||vf==='motion');
+ document.querySelectorAll('#vdGrid video').forEach(v=>vo.observe(v));
+ const rest=L.length-show.length;$('#vMore').hidden=rest<=0;$('#vMore').textContent=`Ver mais ${rest} vídeos`};
+$('#vdGrid').innerHTML=`<div class="vd out"><span class="t">Motion · Marreko</span></div>`;vRender();
+$('#vChips').addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(!b)return;vf=b.dataset.vf;vOpen=false;document.querySelectorAll('#vChips button').forEach(x=>x.setAttribute('aria-pressed',x===b));vRender()});
+$('#vMore').addEventListener('click',()=>{vOpen=true;vRender()});
 const vbox=$('#vbox'),vplay=$('#vplay');
 $('#vdGrid').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const [f,t]=vids[+b.dataset.v];vplay.src=`vid/${f}.mp4`;vplay.poster=`vid/${f}.jpg`;$('#vtitle').textContent=t;vbox.hidden=false;document.body.classList.add('igopen');vplay.muted=false;vplay.play().catch(()=>{});$('#vclose').focus()});
 const vClose=()=>{vplay.pause();vplay.removeAttribute('src');vplay.load();vbox.hidden=true;document.body.classList.remove('igopen')};
@@ -706,7 +744,7 @@ $('#svGrid').innerHTML=svs.map(([k,t,d])=>`<div class="sv rv"><svg viewBox="0 0 
 /* brands: PNG logos in img/clientes/<slug>.png, name shown until the file exists */
 const brands=[['amorsaude','AmorSaúde'],['cartao-de-todos','Cartão de Todos'],['formiga-digital','Formiga Digital'],['refuturiza','Refuturiza'],
 ['oticas-do-carmo','Óticas do Carmo'],['canela','Canela Bolos Caseiros'],['psico-fenix','Psico Fenix'],['ladydriver','LadyDriver'],['life-piscinas','Life Piscinas'],['telas-tres-lagoas','Telas Três Lagoas'],['oticas-portal-prime','Óticas Portal Prime'],['protege-todos','Protege Todos'],['jin-tur','Jin Tur'],['crema-pizza','Crema Pizza e Burguers'],['lara','Lara'],['hamonir','Hamonir'],['cartao-amigo-saude','Cartão Amigo Saúde'],['mondec','Mondec Construtora'],['sabor-e-brasa','Sabor & Brasa'],['formiga-digital','Formiga Digital'],['oticas-qualit','Óticas Qualit'],['mimos-da-lara','Mimos da Lara'],['qi-bolos','Q.I Bolos e Doces'],['teddy-hype','Teddy Hype'],['flor-e-alma','Flor & Alma Boutique'],['nucleo','Núcleo Controladoria']];
-const formiga=[['lenne','Lenne Fitness'],['vitacare','VitaCare'],['giolaser','GiOlaser'],['realeza','Realeza Casa de Carnes'],['maggenta','Maggenta'],['redd','REDD Presentes Corporativos'],['pepperone','Pepperone'],['franceschini','Imobiliária Franceschini'],['casa-sol','Casa Sol'],['formalisa','Formalisa'],['tock-autoservice','Tock Autoservice e Stock Car'],['cred-business','Cred Business'],['grafica-unicolor','Gráfica Unicolor'],['cabos-de-aco-sao-jose','Cabos de Aço São José'],['oceantex','Oceantex'],['ganesha','Mambo'],['eko-build','Eko Build'],['sales-protecoes','Sales Proteções'],['instituto-roxo','Cliente da Formiga Digital'],['mf','MF · Marco Freitas'],['gira-brasil','Restaurante Gira Brasil'],['conectando-sjc','Conectando SJC']];
+const formiga=[['lenne','Lenne Fitness'],['vitacare','VitaCare'],['giolaser','GiOlaser'],['realeza','Realeza Casa de Carnes'],['maggenta','Maggenta'],['redd','REDD Presentes Corporativos'],['pepperone','Pepperone'],['franceschini','Imobiliária Franceschini'],['casa-sol','Casa Sol'],['formalisa','Formalisa'],['tock-autoservice','Tock Autoservice e Stock Car'],['cred-business','Cred Business'],['grafica-unicolor','Gráfica Unicolor'],['cabos-de-aco-sao-jose','Cabos de Aço São José'],['oceantex','Oceantex'],['ganesha','Mango Restaurante'],['eko-build','Eko Build'],['sales-protecoes','Sales Proteções'],['instituto-roxo','Cliente da Formiga Digital'],['mf','MF · Marco Freitas'],['gira-brasil','Restaurante Gira Brasil'],['conectando-sjc','Conectando SJC']];
 const top4=['amorsaude','cartao-de-todos','formiga-digital','refuturiza'];
 const tile=([f,t])=>`<div class="mc"><img src="img/clientes/${f}.png" alt="${esc(t)}" loading="lazy" draggable="false"></div>`;
 const rest=brands.filter(b=>!top4.includes(b[0]));
