@@ -77,14 +77,14 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 <p id="draft">Versão de rascunho: as fotos de pato são provisórias e serão trocadas pelos trabalhos reais.</p>
 <nav aria-label="Principal"><div class="wrap">
 <a class="lk" href="#topo" id="navLogo" aria-label="Marreko, início">Marrek</a>
-<div class="links"><a href="#servicos">Serviços</a><a href="#sistemas">Sistemas</a><a href="#redes">Redes sociais</a><a href="#videos">Vídeos</a><a href="#sites">Sites</a><a href="#google">Google</a></div>
+<div class="links"><a href="#servicos">Serviços</a><a href="#redes">Redes sociais</a><a href="#videos">Vídeos</a><a href="#google">Google</a><a href="#sites">Sites</a><a href="#sistemas">Sistemas</a></div>
 <button id="snd" class="nb" aria-pressed="true" aria-label="Som do pato ligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l6 6M22 9l-6 6" style="display:none"/></svg></button>
 <a class="btn b-p" href="#contato">Pedir orçamento</a>
 <button id="burger" class="nb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </div></nav>
 <div id="shade"></div>
 <aside id="menu" aria-label="Menu"><div class="mh">MENU<button id="mclose" class="nb" aria-label="Fechar menu">✕</button></div>
-<a href="#servicos">Serviços</a><a href="#sistemas">Sistemas sob medida</a><a href="#redes">Redes sociais</a><a href="#videos">Vídeos e motions</a><a href="#sites">Sites e landing pages</a><a href="#impressos">Impressos</a><a href="#google">Presença no Google</a><a href="#porque">Por que nos contratar</a><a href="#marcas">Marcas atendidas</a><a href="#contato">Pedir orçamento</a></aside>
+<a href="#servicos">Serviços</a><a href="#redes">Redes sociais</a><a href="#videos">Vídeos e motions</a><a href="#google">Presença no Google</a><a href="#sites">Sites e landing pages</a><a href="#sistemas">Sistemas sob medida</a><a href="#impressos">Impressos</a><a href="#marcas">Marcas atendidas</a><a href="#porque">Por que nos contratar</a><a href="#contato">Pedir orçamento</a></aside>
 
 <style>
 #topo{background:var(--y);padding:clamp(36px,5vw,64px) 0 clamp(36px,5vw,60px)}
@@ -124,6 +124,124 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 <p class="eb">Serviços</p>
 <h2 class="rv bigVista" style="margin-bottom:clamp(28px,4vw,44px)">Tudo que sua marca precisa para ser <span>vista</span><i>.</i></h2>
 <div class="g" id="svGrid"></div>
+</div></section>
+
+<style>
+#redes{background:var(--p);color:var(--w)}
+#redes .eb{color:var(--y)}
+#igGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+@media(max-width:1000px){#igGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#igGrid{grid-template-columns:1fr}}
+.phone{display:block;width:100%;max-width:300px;margin:0 auto;border:0;padding:12px;background:var(--k);border-radius:38px;box-shadow:0 24px 48px rgba(0,0,0,.25);cursor:pointer;text-align:left;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.phone:hover{transform:translateY(-8px) rotate(-1deg)}
+.phone .scr{display:block;background:var(--w);color:var(--k);border-radius:28px;overflow:hidden;padding:14px 10px 10px}
+.mh2{display:flex;align-items:center;gap:10px;height:56px}
+.mh2 .av{width:48px;height:48px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--w),0 0 0 4px var(--p)}
+.mh2 b{display:block;font-size:13px;line-height:1.2}
+.mh2 small{display:block;font-size:11px;color:var(--mute);line-height:1.3;height:2.6em;overflow:hidden}
+.mn{display:flex;justify-content:space-around;margin:10px 0;font-size:11px;text-align:center;line-height:1.2}
+.mn b{display:block;font-size:13px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.g3 .ph{aspect-ratio:1}
+.seg{text-align:center;margin-top:16px;font-weight:700}
+.seg small{display:block;font-weight:500;opacity:.8;font-size:14px}
+</style>
+<section id="redes"><div class="wrap">
+<div class="sh"><div><p class="eb">Redes sociais</p><h2 class="rv">Instagram que para o scroll.</h2></div>
+<p class="rv">Planejamento, posts, stories e reels com cara de marca. Toque em um perfil para ver como ele fica por dentro.</p></div>
+<div id="igGrid"></div>
+<p style="margin-top:36px;font-size:14px;opacity:.85">Perfis de exemplo com fotos provisórias, até a chegada dos trabalhos reais.</p>
+</div></section>
+
+<style>
+#videos .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:900px){#videos .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vd{border-radius:24px;position:relative;aspect-ratio:9/16;background:var(--k);overflow:hidden}
+.vd{border:0;padding:0;cursor:pointer;font:inherit;text-align:left}
+.vd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vd .ph{position:absolute;inset:0}
+.vd .t small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+#vbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px}
+#vbox[hidden]{display:none}
+#vbox video{max-height:calc(100vh - 110px);max-width:100%;border-radius:18px;background:#000}
+#vbox .vh{display:flex;align-items:center;gap:12px;color:var(--w);width:min(480px,100%);justify-content:space-between}
+#vclose{border:0;background:var(--y);color:var(--k);border-radius:999px;padding:10px 16px;font:700 14px Gilroy,Arial,sans-serif;min-height:40px;cursor:pointer}
+.vd .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vd .pl i{width:64px;height:64px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.vd:hover .pl i{transform:scale(1.12)}
+.vd .pl i::before{content:"";border-left:20px solid var(--k);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.vd .t{position:absolute;left:12px;right:12px;bottom:12px;background:var(--w);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;z-index:2}
+.vd.out{overflow:visible;background:none;display:flex;align-items:center;justify-content:center}
+.vd.out svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.15))}
+.vd.out .t{background:var(--k);color:var(--y)}
+</style>
+<section id="videos"><div class="wrap">
+<div class="sh"><div><p class="eb">Vídeos e motions</p><h2 class="rv">Marca que se mexe chama mais atenção.</h2></div>
+<p class="rv">Reels, vídeos curtos para anúncios, logos animados e motions para stories. Toque em um vídeo para assistir com som.</p></div>
+<div class="g" id="vdGrid"></div>
+</div></section>
+
+<style>
+#google{background:var(--k);color:var(--w)}
+#google .eb{color:var(--y)}
+#google .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
+@media(max-width:860px){#google .wrap{grid-template-columns:1fr}}
+.gm{background:var(--w);color:#202124;border-radius:22px;padding:22px;font-family:Arial,sans-serif;box-shadow:0 24px 48px rgba(0,0,0,.5);min-height:440px}
+.gm .q{display:flex;align-items:center;gap:10px;border:1px solid #dfe1e5;border-radius:999px;padding:12px 18px;font-size:16px;min-height:48px;box-shadow:0 1px 6px rgba(32,33,36,.18)}
+.gm .q svg{width:18px;height:18px;color:#9aa0a6;flex:none}
+.gm .bp{margin-top:18px;border:1px solid #dadce0;border-radius:14px;overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.gm .bp.on{opacity:1;transform:none}
+.gm .bp .ph{height:150px}
+.gm .bp .in{padding:14px 16px}
+.gm .bp h4{margin:0;font-size:21px;font-weight:400}
+.gm .st{color:#70757a;font-size:14px;margin-top:4px}
+.gm .st b{color:#e7711b;font-weight:400}
+.gm .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.gm .acts span{border:1px solid #dadce0;border-radius:999px;padding:6px 14px;font-size:13px;color:#1a73e8}
+.gl{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:16px}
+.gl li{display:flex;gap:14px;align-items:flex-start}
+.gl li b{background:var(--y);color:var(--k);border-radius:50%;width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px}
+</style>
+<section id="google"><div class="wrap">
+<div class="rv">
+<p class="eb">Sua presença digital no Google</p>
+<h2><span style="color:var(--p)">Seja encontrado</span> por quem já está procurando.</h2>
+<p style="margin-top:20px;color:#D9D5CC;font-size:19px">Quem busca uma ótica ou um bolo perto de casa já está pronto para comprar. A gente cuida para que seja o seu negócio que apareça.</p>
+<ul class="gl"><li><b>1</b><span>Perfil da empresa no Google completo, com fotos, horários e WhatsApp.</span></li><li><b>2</b><span>Site preparado para aparecer nas buscas da sua região.</span></li><li><b>3</b><span>Avaliações e postagens que mantêm o perfil vivo.</span></li></ul>
+</div>
+<div class="rv"><div class="gm" aria-label="Exemplo de busca no Google com o resultado aparecendo">
+<div class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m16.5 16.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="gq"></span><span class="caret" style="color:#1a73e8"></span></div>
+<div class="bp" id="gr"><div class="ph" id="gImg"></div><div class="in"><h4 id="gName"></h4><p class="st"><b id="gRate"></b> <span id="gCat"></span></p><p class="st">Aberto agora · Fecha às 19h</p><div class="acts"><span>Site</span><span>Rotas</span><span>WhatsApp</span><span>Ligar</span></div></div></div>
+</div>
+<p style="margin-top:12px;font-size:12px;color:#8a857c">Exemplo ilustrativo: notas e número de avaliações são fictícios.</p></div>
+</div></section>
+
+<style>
+#sites{background:var(--w)}
+#siteGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(20px,3vw,36px)}
+@media(max-width:760px){#siteGrid{grid-template-columns:1fr}}
+.proj{display:flex;flex-direction:column;gap:14px}
+.bw{border-radius:16px;overflow:hidden;background:#111;box-shadow:0 24px 48px rgba(0,0,0,.14);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .bw{transform:translateY(-6px)}
+.bw .bar{height:40px;display:flex;align-items:center;gap:7px;padding:0 14px}
+.bw .bar i{width:11px;height:11px;border-radius:50%;background:#444;flex:none}
+.bw .bar i:nth-child(1){background:var(--p)}.bw .bar i:nth-child(2){background:var(--y)}
+.bw .addr{margin-left:10px;flex:1;display:flex;align-items:center;gap:8px;background:#262626;color:#eee;font-size:13px;border-radius:999px;padding:5px 12px;min-height:26px;white-space:nowrap;overflow:hidden}
+.bw .addr svg{width:13px;height:13px;flex:none;color:#888}
+.caret{display:inline-block;width:1.5px;height:1.1em;background:currentColor;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bw .ph{aspect-ratio:16/10}
+.proj .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.chip{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:4px}
+.visit{flex:none;border:2px solid var(--k);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--k);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.visit:hover{background:var(--k);color:var(--y)}
+.visit.soon{border-color:#D8D2C4;color:#9a9488;cursor:default}
+.visit.soon:hover{background:none;color:#9a9488}
+</style>
+<section id="sites"><div class="wrap">
+<div class="sh"><div><p class="eb">Sites e landing pages</p><h2 class="rv">Sites que trabalham enquanto você atende.</h2></div>
+<p class="rv">Sites institucionais e landing pages rápidos, bonitos no celular e pensados para virar contato no WhatsApp.</p></div>
+<div id="siteGrid"></div>
 </div></section>
 
 
@@ -281,89 +399,6 @@ body.igopen{overflow:hidden}
 </div></section>
 
 <style>
-#redes{background:var(--p);color:var(--w)}
-#redes .eb{color:var(--y)}
-#igGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
-@media(max-width:1000px){#igGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){#igGrid{grid-template-columns:1fr}}
-.phone{display:block;width:100%;max-width:300px;margin:0 auto;border:0;padding:12px;background:var(--k);border-radius:38px;box-shadow:0 24px 48px rgba(0,0,0,.25);cursor:pointer;text-align:left;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.phone:hover{transform:translateY(-8px) rotate(-1deg)}
-.phone .scr{display:block;background:var(--w);color:var(--k);border-radius:28px;overflow:hidden;padding:14px 10px 10px}
-.mh2{display:flex;align-items:center;gap:10px;height:56px}
-.mh2 .av{width:48px;height:48px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--w),0 0 0 4px var(--p)}
-.mh2 b{display:block;font-size:13px;line-height:1.2}
-.mh2 small{display:block;font-size:11px;color:var(--mute);line-height:1.3;height:2.6em;overflow:hidden}
-.mn{display:flex;justify-content:space-around;margin:10px 0;font-size:11px;text-align:center;line-height:1.2}
-.mn b{display:block;font-size:13px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.g3 .ph{aspect-ratio:1}
-.seg{text-align:center;margin-top:16px;font-weight:700}
-.seg small{display:block;font-weight:500;opacity:.8;font-size:14px}
-</style>
-<section id="redes"><div class="wrap">
-<div class="sh"><div><p class="eb">Redes sociais</p><h2 class="rv">Instagram que para o scroll.</h2></div>
-<p class="rv">Planejamento, posts, stories e reels com cara de marca. Toque em um perfil para ver como ele fica por dentro.</p></div>
-<div id="igGrid"></div>
-<p style="margin-top:36px;font-size:14px;opacity:.85">Perfis de exemplo com fotos provisórias, até a chegada dos trabalhos reais.</p>
-</div></section>
-
-<style>
-#videos .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media(max-width:900px){#videos .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.vd{border-radius:24px;position:relative;aspect-ratio:9/16;background:var(--k);overflow:hidden}
-.vd{border:0;padding:0;cursor:pointer;font:inherit;text-align:left}
-.vd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vd .ph{position:absolute;inset:0}
-.vd .t small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
-#vbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px}
-#vbox[hidden]{display:none}
-#vbox video{max-height:calc(100vh - 110px);max-width:100%;border-radius:18px;background:#000}
-#vbox .vh{display:flex;align-items:center;gap:12px;color:var(--w);width:min(480px,100%);justify-content:space-between}
-#vclose{border:0;background:var(--y);color:var(--k);border-radius:999px;padding:10px 16px;font:700 14px Gilroy,Arial,sans-serif;min-height:40px;cursor:pointer}
-.vd .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.vd .pl i{width:64px;height:64px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;transition:transform .25s}
-.vd:hover .pl i{transform:scale(1.12)}
-.vd .pl i::before{content:"";border-left:20px solid var(--k);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
-.vd .t{position:absolute;left:12px;right:12px;bottom:12px;background:var(--w);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;z-index:2}
-.vd.out{overflow:visible;background:none;display:flex;align-items:center;justify-content:center}
-.vd.out svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.15))}
-.vd.out .t{background:var(--k);color:var(--y)}
-</style>
-<section id="videos"><div class="wrap">
-<div class="sh"><div><p class="eb">Vídeos e motions</p><h2 class="rv">Marca que se mexe chama mais atenção.</h2></div>
-<p class="rv">Reels, vídeos curtos para anúncios, logos animados e motions para stories. Toque em um vídeo para assistir com som.</p></div>
-<div class="g" id="vdGrid"></div>
-</div></section>
-
-<style>
-#sites{background:var(--w)}
-#siteGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(20px,3vw,36px)}
-@media(max-width:760px){#siteGrid{grid-template-columns:1fr}}
-.proj{display:flex;flex-direction:column;gap:14px}
-.bw{border-radius:16px;overflow:hidden;background:#111;box-shadow:0 24px 48px rgba(0,0,0,.14);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.proj:hover .bw{transform:translateY(-6px)}
-.bw .bar{height:40px;display:flex;align-items:center;gap:7px;padding:0 14px}
-.bw .bar i{width:11px;height:11px;border-radius:50%;background:#444;flex:none}
-.bw .bar i:nth-child(1){background:var(--p)}.bw .bar i:nth-child(2){background:var(--y)}
-.bw .addr{margin-left:10px;flex:1;display:flex;align-items:center;gap:8px;background:#262626;color:#eee;font-size:13px;border-radius:999px;padding:5px 12px;min-height:26px;white-space:nowrap;overflow:hidden}
-.bw .addr svg{width:13px;height:13px;flex:none;color:#888}
-.caret{display:inline-block;width:1.5px;height:1.1em;background:currentColor;vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.bw .ph{aspect-ratio:16/10}
-.proj .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.chip{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:4px}
-.visit{flex:none;border:2px solid var(--k);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--k);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-.visit:hover{background:var(--k);color:var(--y)}
-.visit.soon{border-color:#D8D2C4;color:#9a9488;cursor:default}
-.visit.soon:hover{background:none;color:#9a9488}
-</style>
-<section id="sites"><div class="wrap">
-<div class="sh"><div><p class="eb">Sites e landing pages</p><h2 class="rv">Sites que trabalham enquanto você atende.</h2></div>
-<p class="rv">Sites institucionais e landing pages rápidos, bonitos no celular e pensados para virar contato no WhatsApp.</p></div>
-<div id="siteGrid"></div>
-</div></section>
-
-<style>
 #impressos .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 @media(max-width:900px){#impressos .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pr{display:flex;flex-direction:column;gap:12px}
@@ -380,66 +415,6 @@ body.igopen{overflow:hidden}
 <div class="sh"><div><p class="eb">Impressos</p><h2 class="rv">Do feed para a mão do cliente.</h2></div>
 <p class="rv">Panfletos, cartões de visita, cardápios, adesivos e embalagens com a mesma força do digital.</p></div>
 <div class="g" id="prGrid"></div>
-</div></section>
-
-<style>
-#google{background:var(--k);color:var(--w)}
-#google .eb{color:var(--y)}
-#google .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
-@media(max-width:860px){#google .wrap{grid-template-columns:1fr}}
-.gm{background:var(--w);color:#202124;border-radius:22px;padding:22px;font-family:Arial,sans-serif;box-shadow:0 24px 48px rgba(0,0,0,.5);min-height:440px}
-.gm .q{display:flex;align-items:center;gap:10px;border:1px solid #dfe1e5;border-radius:999px;padding:12px 18px;font-size:16px;min-height:48px;box-shadow:0 1px 6px rgba(32,33,36,.18)}
-.gm .q svg{width:18px;height:18px;color:#9aa0a6;flex:none}
-.gm .bp{margin-top:18px;border:1px solid #dadce0;border-radius:14px;overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.gm .bp.on{opacity:1;transform:none}
-.gm .bp .ph{height:150px}
-.gm .bp .in{padding:14px 16px}
-.gm .bp h4{margin:0;font-size:21px;font-weight:400}
-.gm .st{color:#70757a;font-size:14px;margin-top:4px}
-.gm .st b{color:#e7711b;font-weight:400}
-.gm .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.gm .acts span{border:1px solid #dadce0;border-radius:999px;padding:6px 14px;font-size:13px;color:#1a73e8}
-.gl{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:16px}
-.gl li{display:flex;gap:14px;align-items:flex-start}
-.gl li b{background:var(--y);color:var(--k);border-radius:50%;width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px}
-</style>
-<section id="google"><div class="wrap">
-<div class="rv">
-<p class="eb">Sua presença digital no Google</p>
-<h2><span style="color:var(--p)">Seja encontrado</span> por quem já está procurando.</h2>
-<p style="margin-top:20px;color:#D9D5CC;font-size:19px">Quem busca uma ótica ou um bolo perto de casa já está pronto para comprar. A gente cuida para que seja o seu negócio que apareça.</p>
-<ul class="gl"><li><b>1</b><span>Perfil da empresa no Google completo, com fotos, horários e WhatsApp.</span></li><li><b>2</b><span>Site preparado para aparecer nas buscas da sua região.</span></li><li><b>3</b><span>Avaliações e postagens que mantêm o perfil vivo.</span></li></ul>
-</div>
-<div class="rv"><div class="gm" aria-label="Exemplo de busca no Google com o resultado aparecendo">
-<div class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m16.5 16.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="gq"></span><span class="caret" style="color:#1a73e8"></span></div>
-<div class="bp" id="gr"><div class="ph" id="gImg"></div><div class="in"><h4 id="gName"></h4><p class="st"><b id="gRate"></b> <span id="gCat"></span></p><p class="st">Aberto agora · Fecha às 19h</p><div class="acts"><span>Site</span><span>Rotas</span><span>WhatsApp</span><span>Ligar</span></div></div></div>
-</div>
-<p style="margin-top:12px;font-size:12px;color:#8a857c">Exemplo ilustrativo: notas e número de avaliações são fictícios.</p></div>
-</div></section>
-
-<div id="vbox" hidden role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="vh"><b id="vtitle"></b><button id="vclose">✕ Fechar</button></div><video id="vplay" controls playsinline></video></div>
-
-
-<style>
-#porque{background:var(--c)}
-#porque .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
-@media(max-width:860px){#porque .wrap{grid-template-columns:1fr}}
-#porque .intro{font-size:20px;margin-top:22px;max-width:520px}
-#porque ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:w}
-#porque li{background:var(--w);border-radius:24px;padding:26px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;counter-increment:w}
-#porque li::before{content:counter(w);width:44px;height:44px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
-#porque li:nth-child(2)::before{background:var(--p);color:var(--w)}#porque li:nth-child(3)::before{background:var(--k);color:var(--y)}#porque li:nth-child(4)::before{background:var(--p);color:var(--w)}
-#porque li p{color:var(--mute);margin-top:6px}
-</style>
-<section id="porque"><div class="wrap">
-<div class="rv"><p class="eb">Por que nos contratar?</p><h2>Sem burocracia. Com você no dia a dia.</h2>
-<p class="intro">A gente não vende fórmula mágica nem promete número no contrato. Trabalhamos lado a lado com você para entender o que o seu negócio precisa e construir a solução junto. Acreditamos que cliente satisfeito indica, e é assim que a Marreko cresce.</p></div>
-<ol class="rv">
-<li><div><h3>Sem burocracia</h3><p>Conversa direta pelo WhatsApp, combinado claro e nada de processo complicado para começar.</p></div></li>
-<li><div><h3>Sem promessas vazias</h3><p>Não prometemos resultado mágico. Prometemos trabalho bem feito, acompanhado de perto e ajustado sempre que for preciso.</p></div></li>
-<li><div><h3>Junto com você</h3><p>A gente participa do dia a dia, escuta, testa e melhora as soluções com você, não só entrega e some.</p></div></li>
-<li><div><h3>Satisfação que vira indicação</h3><p>Nossos clientes chegam por indicação de quem já trabalhou com a gente. Seu resultado é a nossa melhor propaganda.</p></div></li>
-</ol>
 </div></section>
 
 <style>
@@ -485,6 +460,31 @@ body.igopen{overflow:hidden}
 <p class="rv" style="font-size:19px;margin:10px 0 22px;max-width:640px">Mais de <b>50 marcas</b> atendidas pelos integrantes do nosso time de design.</p>
 <div class="strip" id="mcGrid"></div>
 <p style="margin-top:20px"><a class="btn b-k" href="#contato">Quero ser o próximo</a></p>
+</div></section>
+
+<div id="vbox" hidden role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="vh"><b id="vtitle"></b><button id="vclose">✕ Fechar</button></div><video id="vplay" controls playsinline></video></div>
+
+
+<style>
+#porque{background:var(--c)}
+#porque h2{font-size:clamp(36px,5vw,64px);line-height:1;max-width:16ch}
+#porque h2 span{color:var(--p)}
+.wline{list-style:none;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);position:relative}
+.wline::before{content:"";position:absolute;left:12.5%;right:12.5%;top:36px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--p),var(--y));transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .2s}
+.wline.on::before{transform:scaleX(1)}
+.wline li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;position:relative}
+.wd{width:76px;height:76px;border-radius:50%;background:var(--c);padding:3px;display:block;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) var(--d)}
+.wline.on .wd{transform:scale(1)}
+.wd svg{width:100%;height:100%;display:block;border-radius:50%;animation:wbob 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes wbob{50%{transform:translateY(-4px)}}
+.wline li>div{background:var(--w);border-radius:20px;padding:20px 18px;width:100%}
+.wline h3{font-size:clamp(17px,1.6vw,20px)}
+.wline p{color:var(--mute);margin-top:6px;font-size:15px}
+@media(max-width:760px){.wline{grid-template-columns:1fr;gap:16px}.wline::before{left:36px;right:auto;top:20px;bottom:20px;width:4px;height:auto;transform:scaleY(0);transform-origin:top;background:linear-gradient(180deg,var(--p),var(--y))}.wline.on::before{transform:scaleY(1)}.wline li{flex-direction:row;text-align:left;align-items:center}.wd{flex:none}}
+</style>
+<section id="porque"><div class="wrap">
+<h2 class="rv">Sem burocracia. Com você no <span>dia a dia.</span></h2>
+<ol class="wline rv"><li style="--d:0.3s"><span class="wd"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="wc0"><circle cx="100" cy="100" r="100"/></clipPath><clipPath id="wh0"><polygon points="-20,-40 220,-40 220,125 -20,109.7"/></clipPath></defs><g clip-path="url(#wc0)"><rect width="200" height="200" fill="#FF2D87"/><path d="M62.8 130.9H220V220H95C72 195 62.8 172 62.8 150Z" fill="#fff"/><path d="M89.2 155.7H220V220H140C112 205 92 182 89.2 155.7Z" fill="#FF2D87"/><g clip-path="url(#wh0)"><g transform="rotate(17 163.1 121.4)"><path d="M19.4 83H56.2V116.5A36 36 0 0 1 19.4 83Z" fill="#FFE500"/><path d="M62.8 200V88A50.15 50 0 0 1 163.1 88V200Z" fill="#fff"/><circle cx="92.1" cy="89.6" r="15.7"/><circle cx="92.1" cy="89.6" r="8.7" fill="#fff"/></g></g></g></svg></span><div><h3>Sem burocracia</h3><p>Conversa direta pelo WhatsApp.</p></div></li><li style="--d:0.6499999999999999s"><span class="wd"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="wc1"><circle cx="100" cy="100" r="100"/></clipPath><clipPath id="wh1"><polygon points="-20,-40 220,-40 220,125 -20,109.7"/></clipPath></defs><g clip-path="url(#wc1)"><rect width="200" height="200" fill="#000"/><path d="M62.8 130.9H220V220H95C72 195 62.8 172 62.8 150Z" fill="#fff"/><path d="M89.2 155.7H220V220H140C112 205 92 182 89.2 155.7Z" fill="#000"/><g clip-path="url(#wh1)"><g transform="rotate(17 163.1 121.4)"><path d="M19.4 83H56.2V116.5A36 36 0 0 1 19.4 83Z" fill="#FFE500"/><path d="M62.8 200V88A50.15 50 0 0 1 163.1 88V200Z" fill="#fff"/><circle cx="92.1" cy="89.6" r="15.7"/><circle cx="92.1" cy="89.6" r="8.7" fill="#fff"/></g></g></g></svg></span><div><h3>Sem promessas vazias</h3><p>Trabalho bem feito, acompanhado de perto.</p></div></li><li style="--d:1.0s"><span class="wd"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="wc2"><circle cx="100" cy="100" r="100"/></clipPath><clipPath id="wh2"><polygon points="-20,-40 220,-40 220,125 -20,109.7"/></clipPath></defs><g clip-path="url(#wc2)"><rect width="200" height="200" fill="#FF2D87"/><path d="M62.8 130.9H220V220H95C72 195 62.8 172 62.8 150Z" fill="#fff"/><path d="M89.2 155.7H220V220H140C112 205 92 182 89.2 155.7Z" fill="#FF2D87"/><g clip-path="url(#wh2)"><g transform="rotate(17 163.1 121.4)"><path d="M19.4 83H56.2V116.5A36 36 0 0 1 19.4 83Z" fill="#FFE500"/><path d="M62.8 200V88A50.15 50 0 0 1 163.1 88V200Z" fill="#fff"/><circle cx="92.1" cy="89.6" r="15.7"/><circle cx="92.1" cy="89.6" r="8.7" fill="#fff"/></g></g></g></svg></span><div><h3>Junto com você</h3><p>Ajustamos tudo no dia a dia.</p></div></li><li style="--d:1.3499999999999999s"><span class="wd"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="wc3"><circle cx="100" cy="100" r="100"/></clipPath><clipPath id="wh3"><polygon points="-20,-40 220,-40 220,125 -20,109.7"/></clipPath></defs><g clip-path="url(#wc3)"><rect width="200" height="200" fill="#000"/><path d="M62.8 130.9H220V220H95C72 195 62.8 172 62.8 150Z" fill="#fff"/><path d="M89.2 155.7H220V220H140C112 205 92 182 89.2 155.7Z" fill="#000"/><g clip-path="url(#wh3)"><g transform="rotate(17 163.1 121.4)"><path d="M19.4 83H56.2V116.5A36 36 0 0 1 19.4 83Z" fill="#FFE500"/><path d="M62.8 200V88A50.15 50 0 0 1 163.1 88V200Z" fill="#fff"/><circle cx="92.1" cy="89.6" r="15.7"/><circle cx="92.1" cy="89.6" r="8.7" fill="#fff"/></g></g></g></svg></span><div><h3>Vira indicação</h3><p>Cliente feliz indica. É assim que crescemos.</p></div></li></ol>
 </div></section>
 
 <style>
