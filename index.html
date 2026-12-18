@@ -92,6 +92,43 @@ section{padding:clamp(56px,7vw,96px) 0}
 .vchips button[aria-pressed="true"]{background:var(--k);color:var(--y);border-color:var(--k)}
 .vmore{text-align:center;margin-top:26px}.vmore button[hidden]{display:none}
 .vd[hidden]{display:none}
+
+.hwrap{position:relative}
+.hrow{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:clamp(14px,1.8vw,22px)!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0 12px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);max-width:none!important}
+.hrow::-webkit-scrollbar{display:none}
+.hrow>*{flex:0 0 var(--hw)!important;min-width:0;scroll-snap-align:start}
+.hwrap.end .hrow{-webkit-mask-image:none;mask-image:none}
+.harr{position:absolute;top:calc(50% - 26px);width:46px;height:46px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:22px;cursor:pointer;z-index:3;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.2);transition:opacity .25s}
+.harr.l{left:-14px}.harr.r{right:-6px}
+.hwrap.start .harr.l,.hwrap.end .harr.r{opacity:0;pointer-events:none}
+@media(hover:none){.harr{display:none}}
+#idGrid{--hw:clamp(230px,24vw,310px)}
+#siteGrid{--hw:clamp(270px,40vw,500px)}
+#igGrid{--hw:clamp(200px,21vw,250px)}
+.vrow{--hw:clamp(140px,16vw,200px)}
+.vcat{font-size:clamp(18px,1.8vw,22px);margin:22px 0 8px;display:flex;align-items:baseline;gap:10px}.vcat small{font-size:13px;color:var(--mute);font-weight:500}
+.igmore{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;border-radius:30px;border:3px dashed rgba(255,255,255,.7);color:#fff;aspect-ratio:9/16;padding:20px}
+.igmore b{font-size:30px;line-height:1}.igmore span{font-size:14px;opacity:.9}
+/* serviços compactos */
+#servicos .g{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}
+@media(max-width:1100px){#servicos .g{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:560px){#servicos .g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#servicos .sv{padding:18px 16px;border-radius:18px;gap:8px}
+#servicos .sv svg{width:36px;height:36px}
+#servicos .sv h3{font-size:15px;line-height:1.25}
+#servicos .sv p{font-size:13px;line-height:1.45}
+/* impressos compacto */
+.prw{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.prw{grid-template-columns:1fr}}
+.prl{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.prl li{background:var(--w);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.prl li.k{background:var(--k);color:var(--y)}
+.prc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.prc button{all:unset;cursor:pointer;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;background:#eee}
+.prc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.prc button:hover img{transform:scale(1.06)}
+.prc span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.prc button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -227,9 +264,7 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 <section id="videos"><div class="wrap">
 <div class="sh"><div><p class="eb">Vídeos e motions</p><h2 class="rv">Marca que <span class="pk">se mexe</span> chama mais atenção.</h2></div>
 <p class="rv">Reels, vídeos curtos para anúncios, logos animados e motions para stories. Toque em um vídeo para assistir com som.</p></div>
-<div class="vchips" id="vChips" role="group" aria-label="Filtrar vídeos"></div>
-<div class="g" id="vdGrid"></div>
-<p class="vmore"><button class="btn b-k" id="vMore" type="button"></button></p>
+<div id="vdGrid"></div>
 </div></section>
 
 <style>
@@ -467,9 +502,10 @@ body.igopen{overflow:hidden}
 .pr p{color:var(--mute);font-size:15px}
 </style>
 <section id="impressos"><div class="wrap">
-<div class="sh"><div><p class="eb">Impressos</p><h2 class="rv">Do <span class="pk">feed</span> para a <span class="pk">mão do cliente</span>.</h2></div>
-<p class="rv">Agendas, calendários, banners, plotagens, vouchers e panfletos com a mesma força do digital. Toque em uma peça para ver mais.</p></div>
-<div class="g" id="prGrid"></div>
+<div class="prw"><div><h2 class="rv">Do <span class="pk">feed</span> para a <span class="pk">mão do cliente</span>.</h2>
+<p class="rv" style="margin-top:14px">A mesma identidade do digital, pronta para imprimir. Também montamos a papelaria completa para kits de marca.</p>
+<ul class="prl rv"><li>Cartões de visita</li><li>Convites</li><li>Cardápios</li><li>Panfletos e flyers</li><li>Banners e cavaletes</li><li>Calendários e agendas</li><li>Vouchers e certificados</li><li>Plotagens e adesivos</li><li>Embalagens e tags</li><li class="k">Papelaria para kits de marca</li></ul></div>
+<div class="prc rv" id="prGrid"></div></div>
 </div></section>
 
 <section id="identidades"><div class="wrap">
@@ -646,9 +682,12 @@ document.querySelectorAll('#siteGrid .proj').forEach(p=>whenSeen(p,()=>typeIn(p.
 
 /* social profiles */
 const igs=[
-{id:'oticas',ar:'4/5',seg:'Ótica',user:'oticasdocarmoitu',name:'Óticas do Carmo',bio:'Armações | Lentes | Óculos de Sol',bio2:'Cuidando da sua visão com carinho e confiança · Itu - SP',n:31,car:[5,6,4,1,1,1,1,1,1,1,2,3,1,1,1,1,4,2,1,1,1,4,1,1,1,1,1,2,2,4,1],vid:7,hl:['Armações','Óculos de Sol','Infantil','Clipon','Promoções'],cap:['Novidades na loja: venha conferir.','Seu óculos completo com condição especial.','Proteção e estilo para o seu dia.','Passe na loja e faça seu orçamento.']},
-{id:'amorsaude',ar:'4/5',seg:'Clínica · Saúde',user:'amorsaude.freguesiadoo',name:'AmorSaúde Freguesia do Ó',bio:'Consultas e exames com preço acessível',bio2:'Clínica geral · Especialidades · Exames',n:27,hl:['Consultas','Exames','Dicas','Agenda','Equipe'],cap:['Agende sua consulta com especialista.','Cuidar da saúde cabe no seu bolso.','Exames com resultado rápido.','Sua família bem cuidada, perto de casa.']},
+{id:'oticas',ar:'4/5',seg:'Ótica',user:'oticasdocarmoitu',name:'Óticas do Carmo',bio:'Armações | Lentes | Óculos de Sol',bio2:'Cuidando da sua visão com carinho e confiança · Itu - SP',n:31,car:[5,6,4,1,1,1,1,1,1,1,2,3,1,1,1,1,4,2,1,1,1,4,1,1,1,1,1,2,2,4,1],vs:{7:'img/pf/ig/oticas/08.mp4'},hl:['Armações','Óculos de Sol','Infantil','Clipon','Promoções'],cap:['Novidades na loja: venha conferir.','Seu óculos completo com condição especial.','Proteção e estilo para o seu dia.','Passe na loja e faça seu orçamento.']},
+{id:'amorsaude',ar:'4/5',seg:'Clínica · Saúde',user:'amorsaude.freguesiadoo',name:'AmorSaúde Freguesia do Ó',bio:'Consultas e exames com preço acessível',bio2:'Clínica geral · Especialidades · Exames',n:28,hl:['Consultas','Exames','Dicas','Agenda','Equipe'],cap:['Agende sua consulta com especialista.','Cuidar da saúde cabe no seu bolso.','Exames com resultado rápido.','Sua família bem cuidada, perto de casa.']},
 {id:'ladydriver',ar:'4/5',seg:'Mobilidade',user:'ladydriver',name:'LadyDriver',bio:'Transporte por mulheres, para mulheres',bio2:'Corridas seguras · LadyCare · Lady Kiddos',n:24,hl:['Corridas','LadyCare','Kiddos','Motoristas','Dicas'],cap:['Chama uma lady!','Segurança para você e para quem você ama.','Seja dona do seu tempo: dirija com a LadyDriver.','Conforto e cuidado em cada corrida.']},
+{id:'gira',ar:'4/5',seg:'Restaurante',user:'restaurantegirabrasil',name:'Restaurante Gira Brasil',bio:'Comida brasileira de verdade',bio2:'Buffet completo · Churrasco · Eventos',n:8,vs:{1:'vid/rl/gira-DbLHJr.mp4',3:'vid/rl/gira-DbAfUP.mp4',4:'vid/rl/gira-Da2gtv.mp4',5:'vid/rl/gira-DasNte.mp4',6:'vid/rl/gira-Dah6WT.mp4'},hl:['Buffet','Churrasco','Eventos','Delivery','Promo'],cap:['Mais que um restaurante, uma experiência brasileira.','O sabor do Gira Brasil, agora ainda mais perto de você.','Buffet completo todos os dias.']},
+{id:'maggenta',ar:'4/5',seg:'Brindes',user:'brindesmaggenta',name:'Maggenta Brindes',bio:'Brindes corporativos personalizados',bio2:'Kits · Garrafas · Mochilas · Eventos',n:21,car:[1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2, 1],vs:{0:'vid/rl/maggenta-DdCDy7.mp4',1:'vid/rl/maggenta-DczB5r.mp4',2:'vid/rl/maggenta-DctLmr.mp4',4:'vid/rl/maggenta-DcbmKC.mp4',6:'vid/rl/maggenta-DcR5Kq.mp4',7:'vid/rl/maggenta-Db5rLq.mp4',8:'vid/rl/maggenta-Dbni3N.mp4',9:'vid/rl/maggenta-DbGFIt.mp4',10:'vid/rl/maggenta-Dah6Xq.mp4',15:'vid/rl/maggenta-DZNELa.mp4',16:'vid/rl/maggenta-DZGHWN.mp4',20:'vid/rl/maggenta-DXU9q5.mp4'},hl:['Kits','Garrafas','Mochilas','Eventos','Clientes'],cap:['Um brinde funcional, personalizado e pronto para surpreender.','Escolha os produtos que fazem sentido para a sua ação.','Cada detalhe é pensado com qualidade.']},
+{id:'stock',ar:'4/5',seg:'Automotivo',user:'stock_autoservice',name:'Stock Autoservice',bio:'Centro automotivo oficial da Stock Car',bio2:'Pneus · Suspensão · Revisão',n:17,vs:{0:'vid/rl/stockcar-2.mp4',1:'vid/rl/stockcar-1.mp4'},hl:['Pneus','Revisão','Dicas','Clientes','Promo'],cap:['Não espere o barulho: faça uma checagem preventiva.','Pneus com condição especial.','Segurança em dia antes de pegar a estrada.']},
 {id:'jintur',ar:'1/1',seg:'Turismo e lazer',user:'jintur.lazer',name:'Jin Tur Lazer',bio:'Viagens e lazer que cabem no bolso',bio2:'Pacotes · Passeios · Plano Jin Tur',n:13,hl:['Viagens','Passeios','Plano','App','Dicas'],cap:['Programe seu pacote de viagem com a Jin Tur.','Momentos incríveis com a sua família.','Economize na sua próxima viagem.','Baixe o app e aproveite os benefícios.']},
 {id:'mambo',ar:'4/5',seg:'Bar e pizzaria',user:'mango.restaurante',name:'Mango Restaurante',bio:'Pizzas artesanais, drinks e boa música',bio2:'Agenda semanal · Double Drink às quintas',n:3,hl:['Agenda','Pizzas','Drinks'],cap:['Confira a programação do fim de semana.','Pizzas artesanais a partir de R$39,90.','Double Drink toda quinta-feira!']},
 {id:'telas',ar:'1/1',seg:'Indústria',user:'telasconcordia',name:'Telas Concórdia',bio:'Telas, arames e alambrados',bio2:'Orçamento rápido · Entrega para todo o estado',n:7,hl:['Telas','Arames','Pets','Obras','Orçamento'],cap:['Proteja o que é seu com telas resistentes.','Qualidade que supera expectativas.','Faça seu orçamento com a gente.']},
@@ -656,7 +695,7 @@ const igs=[
 const igImg=(g,i,k=0)=>`img/pf/ig/${g.id}/${String(i%g.n+1).padStart(2,'0')}${k?'_'+(k+1):''}.jpg`,igAv=g=>`img/pf/ig/${g.id}/av.png`;
 const icoC='<svg class="ico" viewBox="0 0 24 24" fill="#fff"><path d="M7 3h12a2 2 0 0 1 2 2v12h-2V5H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>',icoR='<svg class="ico" viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm6 5v8l6-4z"/></svg>';
 const pim=(u,cls='')=>`<div class="ph ${cls}" style="background-image:url(${u})"></div>`;
-$('#igGrid').innerHTML=igs.map(g=>`<div class="rv"><button class="phone" style="--ar:${g.ar}" data-ig="${g.id}" aria-label="Abrir o perfil ${g.name}"><span class="scr"><span class="mh2">${pim(igAv(g),'av lg')}<span><b>@${g.user}</b><small>${g.bio}</small></span></span><span class="mn"><span><b>${g.n}</b>posts</span><span><b>Feed</b>autoral</span><span><b>Design</b>Marreko</span></span><span class="g3">${Array.from({length:g.n>=9?9:Math.max(3,Math.floor(g.n/3)*3)},(_,i)=>pim(igImg(g,i))).join('')}</span></span></button><p class="seg">${g.seg}<small>Toque para abrir</small></p></div>`).join('');
+$('#igGrid').innerHTML=igs.map(g=>`<div class="rv"><button class="phone" style="--ar:${g.ar}" data-ig="${g.id}" aria-label="Abrir o perfil ${g.name}"><span class="scr"><span class="mh2">${pim(igAv(g),'av lg')}<span><b>@${g.user}</b><small>${g.bio}</small></span></span><span class="mn"><span><b>${g.n}</b>posts</span><span><b>Feed</b>autoral</span><span><b>Design</b>Marreko</span></span><span class="g3">${Array.from({length:g.n>=9?9:Math.max(3,Math.floor(g.n/3)*3)},(_,i)=>pim(igImg(g,i))).join('')}</span></span></button><p class="seg">${g.seg}<small>Toque para abrir</small></p></div>`).join('')+`<div><div class="igmore"><b>e muito mais</b><span>Mais de 50 marcas atendidas pelo nosso time</span><a class="btn b-k" href="#contato" style="margin-top:6px">Quero o meu</a></div></div>`;
 const igv=$('#igv'),igp=$('#igpost');let cur=null,pi=0,lastFocus=null;
 const likes=(g,i)=>(87+((i*53+g.posts)%410)).toLocaleString('pt-BR');
 const openIg=id=>{const g=igs.find(x=>x.id===id);if(!g)return;cur=g;lastFocus=document.activeElement;
@@ -664,12 +703,12 @@ const openIg=id=>{const g=igs.find(x=>x.id===id);if(!g)return;cur=g;lastFocus=do
  $('#igSt').innerHTML=`<span><b>${g.n}</b>posts</span><span><b>Feed</b>autoral</span><span><b>Design</b>Marreko</span>`;
  $('#igBio').innerHTML=`<b>${esc(g.name)}</b>${esc(g.bio)}<br>${esc(g.bio2)}`;
  $('#igHl').innerHTML=g.hl.map((h,i)=>`<div>${pim(igImg(g,i))}${esc(h)}</div>`).join('');
- $('#igposts').innerHTML=Array.from({length:g.n},(_,i)=>`<button class="ph" data-i="${i}" style="background-image:url(${igImg(g,i)})" aria-label="Abrir post ${i+1}">${g.vid===i?icoR:(g.car&&g.car[i]>1?icoC:'')}</button>`).join('');
+ $('#igposts').innerHTML=Array.from({length:g.n},(_,i)=>`<button class="ph" data-i="${i}" style="background-image:url(${igImg(g,i)})" aria-label="Abrir post ${i+1}">${g.vs&&g.vs[i]?icoR:(g.car&&g.car[i]>1?icoC:'')}</button>`).join('');
  igv.style.setProperty('--ar',g.ar);igp.style.setProperty('--ar',g.ar);igp.style.setProperty('--arn',g.ar.split('/')[0]/g.ar.split('/')[1]);igv.hidden=false;igv.scrollTop=0;document.body.classList.add('igopen');$('#igBack').focus()};
 const closeIg=()=>{igp.hidden=true;pV.pause();igv.hidden=true;document.body.classList.remove('igopen');cur=null;lastFocus&&lastFocus.focus()};
 let pk=0;const pV=$('#pVid');
 const slide=()=>{const g=cur,nc=(g.car&&g.car[pi])||1;$('#pImg').style.backgroundImage=`url(${igImg(g,pi,pk)})`;
- const isV=g.vid===pi;pV.hidden=!isV;if(isV){pV.src=`img/pf/ig/${g.id}/${String(pi+1).padStart(2,'0')}.mp4`;pV.poster=igImg(g,pi);pV.play().catch(()=>{})}else{pV.pause();pV.removeAttribute('src')}
+ const isV=!!(g.vs&&g.vs[pi]);pV.hidden=!isV;if(isV){pV.src=g.vs[pi];pV.poster=igImg(g,pi);pV.play().catch(()=>{})}else{pV.pause();pV.removeAttribute('src')}
  $('#cPrev').hidden=pk===0;$('#cNext').hidden=pk>=nc-1;$('#pDots').innerHTML=nc>1?Array.from({length:nc},(_,k)=>`<i class="${k===pk?'on':''}"></i>`).join(''):''};
 $('#cPrev').addEventListener('click',e=>{e.stopPropagation();if(pk>0){pk--;slide()}});
 $('#cNext').addEventListener('click',e=>{e.stopPropagation();const nc=(cur.car&&cur.car[pi])||1;if(pk<nc-1){pk++;slide()}});
@@ -692,8 +731,8 @@ const gals={
  'pr:agendas':['Agendas',5],'pr:calendarios':['Calendários',2],'pr:banners':['Banners e cavaletes',5],'pr:plotagens':['Plotagens e painéis',5],'pr:vouchers':['Vouchers e certificados',7],'pr:panfletos':['Panfletos e flyers',6],
  'id:sabor-e-brasa':['Sabor & Brasa',12],'id:nucleo':['Núcleo Contabilidade',14],'id:kombi-do-kebab':['Kombi do Kebab',11],'id:flor-e-alma':['Flor & Alma Boutique',11],'id:cred-business':['Cred Business',12],'id:lara':['Lara Bella Shoes',3],'id:teddy-hype':['Teddy Hype',2]};
 const gUrl=(k,i)=>{const [t,n]=k.split(':');return `img/pf/${t}/${n}/${String(i+1).padStart(2,'0')}.jpg`};
-const prs=[['panfletos','flyer','Panfletos e flyers','Promoções e serviços para distribuir no bairro.'],['vouchers','card','Vouchers e certificados','Peças de relacionamento que dão vontade de guardar.'],['calendarios','wide','Calendários','Um ano inteiro com a sua marca na mesa do cliente.'],['agendas','menu','Agendas','Brindes personalizados que acompanham o dia a dia.'],['banners','tall','Banners e cavaletes','Na porta, no balcão e no evento, chamando quem passa.'],['plotagens','wide','Plotagens e painéis','Fachadas, vitrines e painéis que viram vitrine da marca.']];
-$('#prGrid').innerHTML=prs.map(([k,c,t,d])=>`<button class="pr ${c} rv" data-gal="pr:${k}" aria-label="Ver ${t}"><div class="fr"><div class="ph" style="background-image:url(${gUrl('pr:'+k,0)})"></div></div><h3>${t}</h3><p>${d}</p><small>Ver ${gals['pr:'+k][1]} peças →</small></button>`).join('');
+const prs=[['plotagens','Plotagens'],['panfletos','Panfletos'],['banners','Cavaletes'],['calendarios','Calendários'],['vouchers','Vouchers'],['agendas','Agendas'],['plotagens','Painéis',1]];
+$('#prGrid').innerHTML=prs.slice(0,6).map(([k,t])=>`<button data-gal="pr:${k}" aria-label="Ver ${t}"><img src="${gUrl('pr:'+k,0)}" alt="" loading="lazy"><span>${t}</span></button>`).join('');
 const ids=[['sabor-e-brasa','Sabor & Brasa','Restaurante · Identidade visual'],['nucleo','Núcleo','Contabilidade · Identidade visual'],['kombi-do-kebab','Kombi do Kebab','Food truck · Identidade visual'],['flor-e-alma','Flor & Alma','Boutique · Identidade visual'],['cred-business','Cred Business','Soluções financeiras · Identidade visual'],['lara','Lara Bella Shoes','Calçados · Logo'],['teddy-hype','Teddy Hype','Moda · Logo']];
 $('#idGrid').innerHTML=`<a class="idc own rv" href="https://marrekomanualdamarca.vercel.app/" target="_blank" rel="noopener"><div class="cv"><img src="img/pf/id/marreko-cover.jpg" alt="" loading="lazy"></div><h3>Marreko</h3><p>A nossa própria marca · Ver o manual completo ↗</p></a>`+ids.map(([k,t,d])=>`<button class="idc rv" data-gal="id:${k}" aria-label="Ver identidade ${t}"><div class="cv"><img src="img/pf/id/${k}/cover.jpg" alt="" loading="lazy"></div><h3>${t}</h3><p>${d}</p></button>`).join('');
 const gal=$('#gal');let gk=null,gi=0,gFocus=null;
@@ -713,25 +752,22 @@ const runG=async()=>{let k=0;while(true){const [q,nm,r,c,img]=gx[k++%gx.length];
 whenSeen($('.gm'),runG,.4);
 
 /* videos */
-const vids=[['anuncio-intersticial','Anúncio intersticial','Motion para stories','motion'],['maggenta-brindes','Maggenta Brindes','Motion de produto','maggenta'],['maggenta-site','Maggenta','Vídeo de site no celular','maggenta'],['rl/maggenta-DXU9q5','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DXy30f','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DZGHWN','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DZNELa','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-Dah6Xq','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-Db5rLq','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DbGFIt','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-Dbni3N','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DcR5Kq','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DcbmKC','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DctLmr','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DczB5r','Maggenta Brindes','Reels de produto','maggenta'],['rl/maggenta-DdCDy7','Maggenta Brindes','Reels de produto','maggenta'],['rl/gira-Da2gtv','Restaurante Gira Brasil','Reels de restaurante','gira'],['rl/gira-Dah6WT','Restaurante Gira Brasil','Reels de restaurante','gira'],['rl/gira-DasNte','Restaurante Gira Brasil','Reels de restaurante','gira'],['rl/gira-DbAfUP','Restaurante Gira Brasil','Reels de restaurante','gira'],['rl/gira-DbLHJr','Restaurante Gira Brasil','Reels de restaurante','gira'],['rl/stockcar-1','Stock Autoservice','Reels automotivo','stockcar'],['rl/stockcar-2','Stock Autoservice','Reels automotivo','stockcar']];
-const vgrp=[['all','Todos'],['maggenta','Maggenta'],['gira','Gira Brasil'],['stockcar','Stock Autoservice'],['motion','Motions']];
-let vf='all',vOpen=false;const VMAX=7;
-$('#vChips').innerHTML=vgrp.map(([k,t])=>`<button type="button" data-vf="${k}" aria-pressed="${k==='all'}">${t}</button>`).join('');
-const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!RM)v.play().catch(()=>{});else v.pause()}),{threshold:.5});
-const vRender=()=>{let L=vids.map((v,i)=>[v,i]).filter(([v])=>vf==='all'||v[3]===vf);if(vf==='all'){const g={};L.forEach(x=>(g[x[0][3]]=g[x[0][3]]||[]).push(x));const ks=['motion','gira','maggenta','stockcar'];L=[];for(let r=0;ks.some(k=>g[k]&&g[k][r]);r++)ks.forEach(k=>g[k]&&g[k][r]&&L.push(g[k][r]))}const show=vOpen?L:L.slice(0,vf==='all'?VMAX:L.length);
- $('#vdGrid').querySelectorAll('button.vd').forEach(b=>b.remove());
- $('#vdGrid').insertAdjacentHTML('beforeend',show.map(([[f,t,d],i])=>`<button class="vd" data-v="${i}" aria-label="Assistir ${esc(t)} em tela cheia"><video src="vid/${f}.mp4" poster="vid/${f}.jpg" muted loop playsinline preload="none"></video><span class="pl"><i></i></span><span class="t">${esc(t)}<small>${esc(d)}</small></span></button>`).join(''));
- $('#vdGrid .vd.out').hidden=!(vf==='all'||vf==='motion');
- document.querySelectorAll('#vdGrid video').forEach(v=>vo.observe(v));
- const rest=L.length-show.length;$('#vMore').hidden=rest<=0;$('#vMore').textContent=`Ver mais ${rest} vídeos`};
-$('#vdGrid').innerHTML=`<div class="vd out"><span class="t">Motion · Marreko</span></div>`;vRender();
-$('#vChips').addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(!b)return;vf=b.dataset.vf;vOpen=false;document.querySelectorAll('#vChips button').forEach(x=>x.setAttribute('aria-pressed',x===b));vRender()});
-$('#vMore').addEventListener('click',()=>{vOpen=true;vRender()});
+const vcats=[['Narrados','voz e roteiro que prendem do início ao fim',[['rl/stockcar-2','Stock Autoservice','Reels narrado'],['rl/stockcar-1','Stock Autoservice','Reels narrado'],['anuncio-intersticial','Anúncio intersticial','Motion narrado'],['rl/gira-DbAfUP','Restaurante Gira Brasil','Reels narrado'],['rl/gira-DasNte','Restaurante Gira Brasil','Reels narrado'],['rl/maggenta-DctLmr','Maggenta Brindes','Cobertura de evento'],['rl/maggenta-DcR5Kq','Maggenta Brindes','Cobertura de evento']]],['Produtos e movimento','o produto como protagonista',[['rl/maggenta-DZNELa','Maggenta Brindes','Produto'],['rl/maggenta-DXU9q5','Maggenta Brindes','Produto'],['rl/maggenta-DbGFIt','Maggenta Brindes','Produto'],['rl/maggenta-DZGHWN','Maggenta Brindes','Produto'],['rl/maggenta-DczB5r','Maggenta Brindes','Unboxing'],['rl/gira-DbLHJr','Restaurante Gira Brasil','Gastronomia'],['rl/gira-Da2gtv','Restaurante Gira Brasil','Gastronomia'],['rl/maggenta-DXy30f','Maggenta Brindes','Produto'],['rl/maggenta-Dah6Xq','Maggenta Brindes','Produto'],['maggenta-site','Maggenta','Site no celular']]],['Lettering e motion','texto em movimento que vende',['MOTION',['rl/maggenta-DdCDy7','Maggenta Brindes','Lettering'],['rl/maggenta-DcbmKC','Maggenta Brindes','Lettering'],['rl/maggenta-Db5rLq','Maggenta Brindes','Lettering'],['rl/maggenta-Dbni3N','Maggenta Brindes','Lettering'],['maggenta-brindes','Maggenta Brindes','Motion de produto'],['rl/gira-Dah6WT','Restaurante Gira Brasil','Lettering']]]];
+const vids=[];
+$('#vdGrid').innerHTML=vcats.map(([t,d,l])=>`<h3 class="vcat">${t}<small>${d}</small></h3><div class="hrow vrow">${l.map(v=>{if(v==='MOTION')return `<div class="vd out"><span class="t">Motion · Marreko</span></div>`;const i=vids.push(v)-1,[f,tt,dd]=v;return `<button class="vd" data-v="${i}" aria-label="Assistir ${esc(tt)} em tela cheia"><video src="vid/${f}.mp4" poster="vid/${f}.jpg" muted loop playsinline preload="none"></video><span class="pl"><i></i></span><span class="t">${esc(tt)}<small>${esc(dd)}</small></span></button>`}).join('')}</div>`).join('');
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!RM)v.play().catch(()=>{});else v.pause()}),{threshold:.6});
+document.querySelectorAll('#vdGrid video').forEach(v=>vo.observe(v));
 const vbox=$('#vbox'),vplay=$('#vplay');
 $('#vdGrid').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const [f,t]=vids[+b.dataset.v];vplay.src=`vid/${f}.mp4`;vplay.poster=`vid/${f}.jpg`;$('#vtitle').textContent=t;vbox.hidden=false;document.body.classList.add('igopen');vplay.muted=false;vplay.play().catch(()=>{});$('#vclose').focus()});
 const vClose=()=>{vplay.pause();vplay.removeAttribute('src');vplay.load();vbox.hidden=true;document.body.classList.remove('igopen')};
 $('#vclose').addEventListener('click',vClose);vbox.addEventListener('click',e=>{if(e.target===vbox)vClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!vbox.hidden)vClose()});
 addPet($('#vdGrid .vd.out'),'afterbegin',2.1);
+const mkRow=el=>{if(!el||el.closest('.hwrap'))return;el.classList.add('hrow');el.querySelectorAll('.rv').forEach(x=>x.classList.remove('rv'));const w=document.createElement('div');w.className='hwrap start';el.parentNode.insertBefore(w,el);w.appendChild(el);
+ w.insertAdjacentHTML('beforeend','<button class="harr l" type="button" aria-label="Voltar">‹</button><button class="harr r" type="button" aria-label="Ver mais">›</button>');
+ const upd=()=>{w.classList.toggle('start',el.scrollLeft<8);w.classList.toggle('end',el.scrollLeft+el.clientWidth>=el.scrollWidth-8)};
+ el.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ w.querySelector('.l').onclick=()=>el.scrollBy({left:-el.clientWidth*.8,behavior:'smooth'});w.querySelector('.r').onclick=()=>el.scrollBy({left:el.clientWidth*.8,behavior:'smooth'})};
+['#idGrid','#siteGrid','#igGrid'].forEach(q=>mkRow($(q)));document.querySelectorAll('.vrow').forEach(mkRow);
 
 /* services */
 const ic={site:`<rect x="6" y="8" width="36" height="26" rx="3" fill="${P}"/><rect x="9.5" y="11.5" width="29" height="19" rx="1.5" fill="${W}"/><path d="M21 15.5l9 3.6-3.8 1.3 3.3 3.3-2 2-3.3-3.3-1.3 3.8z" fill="${Y}"/><path d="M3 36h42a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="${P}"/>`,
