@@ -118,7 +118,7 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 <section id="servicos"><div class="wrap">
 <ul id="plats" aria-label="Onde trabalhamos"></ul>
 <p class="eb">Serviços</p>
-<h2 class="rv" style="margin-bottom:clamp(28px,4vw,44px)">Tudo que sua marca precisa para ser vista.</h2>
+<h2 class="rv bigVista" style="margin-bottom:clamp(28px,4vw,44px)">Tudo que sua marca precisa para ser <span>vista</span><i>.</i></h2>
 <div class="g" id="svGrid"></div>
 </div></section>
 
@@ -244,6 +244,9 @@ body.igopen{overflow:hidden}
 .sysEnd.top{margin:0 0 clamp(40px,6vw,72px)}
 .sysEnd h3 span{color:var(--p)}
 .sysEnd .btn{background:var(--p);color:var(--w)}
+.bigVista{font-size:clamp(44px,7vw,104px);line-height:.95;letter-spacing:-.035em;font-weight:800;max-width:15ch}
+.bigVista span{color:var(--p)}
+.bigVista i{font-style:normal;color:var(--y);-webkit-text-stroke:.045em var(--k);paint-order:stroke fill}
 .ighint{position:absolute;z-index:3;left:62%;top:46%;pointer-events:none;display:flex;align-items:flex-start;gap:4px;animation:hintB 1.8s ease-in-out infinite}
 .ighint svg{width:34px;height:34px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));flex:none}
 .ighint b{margin-top:26px;background:var(--k);color:var(--y);font-size:14px;font-weight:700;white-space:nowrap;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
@@ -571,7 +574,7 @@ const typeIn=async(el,txt,sp=70)=>{if(RM){el.textContent=txt;return}el.textConte
 const whenSeen=(el,fn,th=.45)=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();fn()}}),{threshold:th});o.observe(el)};
 
 /* sites (real screenshots from the client repositories) */
-const sites=[['Óticas do Carmo','Ótica em Itu','Site institucional','site-oticasdocarmoitu.jpg','oticas do carmo itu',''],['Canela Bolos Caseiros','Confeitaria','Cardápio online','site-canela-bolos-caseiros.jpg','canela bolos caseiros',''],['Psico Fenix · Beatriz Leite','Psicologia','Site institucional','site-eatrizleitepsicofenix.jpg','psico fenix terapia online',''],['AmorSaúde Freguesia do Ó','Saúde','Agenda da semana','site-agendamorsaudefreguesiadoo.jpg','amorsaude freguesia do o','']];
+const sites=[['Óticas do Carmo','Ótica em Itu','Site institucional','site-oticasdocarmoitu.jpg','oticas do carmo itu','https://oticasdocarmoitu.vercel.app/'],['Canela Bolos Caseiros','Confeitaria','Cardápio online','site-canela-bolos-caseiros.jpg','canela bolos caseiros',''],['Psico Fenix · Beatriz Leite','Psicologia','Site institucional','site-eatrizleitepsicofenix.jpg','psico fenix terapia online','https://beatrizleitepsicofenix.vercel.app/'],['AmorSaúde Freguesia do Ó','Saúde','Agenda da semana','site-agendamorsaudefreguesiadoo.jpg','amorsaude freguesia do o','https://agendamorsaudefreguesiadoo.vercel.app/']];
 $('#siteGrid').innerHTML=sites.map(([t,seg,tipo,img,q,url],i)=>`<article class="proj rv"><div class="bw"><div class="bar"><i></i><i></i><i></i><span class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m16.5 16.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="tq" data-q="${esc(q)}"></span><span class="caret"></span></span></div>${img?`<div class="ph" style="background-image:url(img/${img});background-position:top"></div>`:ph(i+3,'tag')}</div><div class="meta"><div><span class="chip">${tipo} · ${seg}</span><h3>${esc(t)}</h3></div>${url?`<a class="visit" href="${esc(url)}" target="_blank" rel="noopener">Visitar site ↗</a>`:`<span class="visit soon" title="Link a adicionar">Link em breve</span>`}</div></article>`).join('');
 document.querySelectorAll('#siteGrid .proj').forEach(p=>whenSeen(p,()=>typeIn(p.querySelector('.tq'),p.querySelector('.tq').dataset.q,80)));
 
@@ -593,7 +596,7 @@ const openIg=id=>{const g=igs.find(x=>x.id===id);if(!g)return;cur=g;lastFocus=do
 const closeIg=()=>{igp.hidden=true;igv.hidden=true;document.body.classList.remove('igopen');cur=null;lastFocus&&lastFocus.focus()};
 const showPost=i=>{pi=(i+NP)%NP;const g=cur;$('#pAv').style.backgroundImage=`url(${foto(g.o)})`;$('#pUser').textContent=g.user;$('#pImg').style.backgroundImage=`url(${foto(g.o+pi+1)})`;$('#pLikes').textContent=likes(g,pi)+' curtidas';$('#pCap').innerHTML=`<b>${esc(g.user)}</b> ${esc(g.cap[pi%g.cap.length])}`;const lk=$('#pLike');lk.classList.remove('on');lk.setAttribute('aria-pressed','false');igp.hidden=false;$('#pClose').focus()};
 $('#igGrid>div').insertAdjacentHTML('beforeend','<span class="ighint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2.5v17.2l4.6-4.3 3 6.6 3-1.4-3-6.4 6.3-.4z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg><b><span class="t1">Clique</span><span class="t2">Toque</span> para ver de pertinho</b></span>');
-$('#igGrid').addEventListener('pointerenter',()=>$('.ighint')?.classList.add('gone'),{once:true});
+
 $('#igGrid').addEventListener('click',e=>{const b=e.target.closest('[data-ig]');if(b){history.pushState({ig:b.dataset.ig},'','#perfil-'+b.dataset.ig);openIg(b.dataset.ig)}});
 $('#igBack').addEventListener('click',()=>{if(location.hash.startsWith('#perfil-')&&history.state&&history.state.ig)history.back();else{if(location.hash.startsWith('#perfil-'))history.replaceState(null,'',location.pathname+location.search);closeIg()}});
 $('#igposts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)showPost(+b.dataset.i)});
