@@ -431,7 +431,9 @@ body.igopen{overflow:hidden}
 </div></section>
 
 <style>
-#impressos .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#impressos .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pr.wide .ph{aspect-ratio:4/3;transform:rotate(2deg)}
+.pr.tall .ph{aspect-ratio:3/4;width:82%;transform:rotate(3deg)}
 @media(max-width:900px){#impressos .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pr{display:flex;flex-direction:column;gap:12px}
 .pr .fr{background:var(--w);border-radius:22px;padding:28px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
@@ -657,10 +659,10 @@ addEventListener('hashchange',route);addEventListener('popstate',route);route();
 
 /* impressos */
 const gals={
- 'pr:agendas':['Agendas e calendários',7],'pr:banners':['Banners e plotagens',10],'pr:vouchers':['Vouchers e certificados',7],'pr:panfletos':['Panfletos e flyers',6],
+ 'pr:agendas':['Agendas',5],'pr:calendarios':['Calendários',2],'pr:banners':['Banners e cavaletes',5],'pr:plotagens':['Plotagens e painéis',5],'pr:vouchers':['Vouchers e certificados',7],'pr:panfletos':['Panfletos e flyers',6],
  'id:sabor-e-brasa':['Sabor & Brasa',12],'id:nucleo':['Núcleo Contabilidade',14],'id:kombi-do-kebab':['Kombi do Kebab',11],'id:flor-e-alma':['Flor & Alma Boutique',11],'id:cred-business':['Cred Business',12],'id:lara':['Lara Bella Shoes',4],'id:teddy-hype':['Teddy Hype',2]};
 const gUrl=(k,i)=>{const [t,n]=k.split(':');return `img/pf/${t}/${n}/${String(i+1).padStart(2,'0')}.jpg`};
-const prs=[['panfletos','flyer','Panfletos e flyers','Promoções e serviços para distribuir no bairro.'],['vouchers','card','Vouchers e certificados','Peças de relacionamento que dão vontade de guardar.'],['agendas','menu','Agendas e calendários','Brindes que ficam o ano inteiro na mesa do cliente.'],['banners','bag','Banners e plotagens','Fachadas, vitrines, painéis e outdoors.']];
+const prs=[['panfletos','flyer','Panfletos e flyers','Promoções e serviços para distribuir no bairro.'],['vouchers','card','Vouchers e certificados','Peças de relacionamento que dão vontade de guardar.'],['calendarios','wide','Calendários','Um ano inteiro com a sua marca na mesa do cliente.'],['agendas','menu','Agendas','Brindes personalizados que acompanham o dia a dia.'],['banners','tall','Banners e cavaletes','Na porta, no balcão e no evento, chamando quem passa.'],['plotagens','wide','Plotagens e painéis','Fachadas, vitrines e painéis que viram vitrine da marca.']];
 $('#prGrid').innerHTML=prs.map(([k,c,t,d])=>`<button class="pr ${c} rv" data-gal="pr:${k}" aria-label="Ver ${t}"><div class="fr"><div class="ph" style="background-image:url(${gUrl('pr:'+k,0)})"></div></div><h3>${t}</h3><p>${d}</p><small>Ver ${gals['pr:'+k][1]} peças →</small></button>`).join('');
 const ids=[['sabor-e-brasa','Sabor & Brasa','Restaurante · Identidade visual'],['nucleo','Núcleo','Contabilidade · Identidade visual'],['kombi-do-kebab','Kombi do Kebab','Food truck · Identidade visual'],['flor-e-alma','Flor & Alma','Boutique · Identidade visual'],['cred-business','Cred Business','Soluções financeiras · Identidade visual'],['lara','Lara Bella Shoes','Calçados · Logo'],['teddy-hype','Teddy Hype','Moda · Logo']];
 $('#idGrid').innerHTML=`<a class="idc own rv" href="https://marrekomanualdamarca.vercel.app/" target="_blank" rel="noopener"><div class="cv"><img src="img/pf/id/marreko-cover.jpg" alt="" loading="lazy"></div><h3>Marreko</h3><p>A nossa própria marca · Ver o manual completo ↗</p></a>`+ids.map(([k,t,d])=>`<button class="idc rv" data-gal="id:${k}" aria-label="Ver identidade ${t}"><div class="cv"><img src="img/pf/id/${k}/cover.jpg" alt="" loading="lazy"></div><h3>${t}</h3><p>${d}</p></button>`).join('');
