@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marreko.com.br/sitemap.xml
+Sitemap: https://www.marreko.com.br/sitemap.xml
