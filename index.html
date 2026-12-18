@@ -44,6 +44,8 @@ section{padding:clamp(56px,7vw,96px) 0}
 .rv.on{opacity:1;transform:none}
 :focus-visible{outline:3px solid var(--p);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+.eb{display:none!important}
 </style>
 </head>
 <body>
@@ -95,10 +97,11 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 @keyframes type{from{opacity:0;transform:translateY(.12em)}}
 @keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:none}}
 #topo h2{max-width:900px;font-size:clamp(26px,3.4vw,44px)}
-#plats{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 clamp(36px,5vw,56px)}
-#plats li{display:flex;align-items:center;gap:10px;background:var(--c);border-radius:999px;padding:8px 16px 8px 8px;font-size:14px;font-weight:700;transition:transform .2s}
+#plats{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:5px;list-style:none;padding:3px 0;margin:0 0 clamp(36px,5vw,56px);overflow-x:auto;scrollbar-width:none}
+#plats::-webkit-scrollbar{display:none}
+#plats li{display:flex;align-items:center;gap:6px;flex:0 0 auto;white-space:nowrap;background:var(--c);border-radius:999px;padding:4px 10px 4px 4px;font-size:clamp(11px,.95vw,12.5px);font-weight:700;transition:transform .2s}
 #plats li:hover{transform:translateY(-2px)}
-#plats img,#plats svg{width:28px;height:28px;object-fit:contain;flex:none}
+#plats img,#plats svg{width:22px;height:22px;object-fit:contain;flex:none}
 </style>
 <header id="topo"><div class="wrap">
 <h1 class="lk" id="hiDuck" aria-label="Marreko"><span class="ch" aria-hidden="true" style="animation-delay:.25s">M</span><span class="ch" aria-hidden="true" style="animation-delay:.39s">a</span><span class="ch" aria-hidden="true" style="animation-delay:.53s">r</span><span class="ch" aria-hidden="true" style="animation-delay:.67s">r</span><span class="ch" aria-hidden="true" style="animation-delay:.81s">e</span><span class="ch" aria-hidden="true" style="animation-delay:.95s">k</span></h1>
