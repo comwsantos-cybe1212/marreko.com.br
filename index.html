@@ -534,12 +534,12 @@ body.igopen{overflow:hidden}
 <div id="mm" hidden role="dialog" aria-modal="true" aria-labelledby="mmT">
 <div class="igtop"><div class="in"><button id="mmX" type="button">← Voltar ao site</button><b class="mmhd">Mini manual</b><span class="igm"><span class="lk">Marreko</span><small>Identidades</small></span></div></div>
 <div class="mmw">
-<header class="mmh"><div><p class="mmseg" id="mmSeg"></p><h2 id="mmT"></h2><p class="mmsub">Um resumo da identidade criada pela Marreko. Clique nas cores, vire o cartão e troque o fundo.</p></div><div class="mmlogo" id="mmLogo"><img alt=""></div></header>
+<header class="mmh"><div><p class="mmseg" id="mmSeg"></p><h2 id="mmT"></h2><p class="mmsub">Identidade visual criada pela Marreko.</p></div><div class="mmlogo" id="mmLogo"><img alt=""></div></header>
 <section><h3><span>01</span>Paleta de cores</h3><p class="mmhint">Clique para copiar o código da cor.</p><div class="mmpal" id="mmPal"></div></section>
-<section><h3><span>02</span>Marca em diferentes fundos</h3><div class="mmbg" id="mmBgBtns"></div><div class="mmstage" id="mmStage"><img alt=""></div></section>
+<section><h3><span>02</span>Versões do logo</h3><div class="mmver" id="mmVer"><figure><div class="vb" style="background:#fff"><img id="mmVpos" alt="Logo em preto"></div><figcaption>Positiva · preto</figcaption></figure><figure><div class="vb" style="background:#111"><img id="mmVneg" alt="Logo em branco"></div><figcaption>Negativa · branco</figcaption></figure><figure><div class="vb" id="mmVcolBg"><img id="mmVcol" alt="Logo sobre a cor principal"></div><figcaption>Sobre a cor principal</figcaption></figure></div></section>
 <section><h3><span>03</span>Aplicações</h3><div class="mmapp">
-<button class="mmcard" id="mmCard" type="button" aria-label="Virar o cartão de visita"><div class="f"><img alt=""></div><div class="b"><b id="mmCN"></b><i>Atendimento</i><small>(00) 00000-0000<br>contato@suamarca.com.br</small></div><em>Toque para virar</em></button>
-<div class="mmpost" id="mmPost"><div class="pt"><img alt=""></div><div class="pb"><b>Novidade<br>na área!</b><small>Arte no padrão da marca</small></div></div>
+<button class="mmcard" id="mmCard" type="button" aria-label="Virar o cartão de visita"><div class="f"><img alt=""></div><div class="b"><img class="bl" alt=""><b id="mmCN"></b><i>Atendimento</i><small>(00) 00000-0000<br>contato@suamarca.com.br</small></div><em>Toque para virar</em></button>
+<div class="mmpost" id="mmPost"><img class="pl" alt=""><b>Novidade<br>na área!</b><small>Post no padrão da marca</small></div>
 </div></section>
 <section id="mmImgsS"><h3><span>04</span>Peças do projeto</h3><div class="mmimgs" id="mmImgs"></div></section>
 <a class="mmcta" href="#contato" id="mmCta">Quero uma identidade assim →</a>
@@ -548,7 +548,7 @@ body.igopen{overflow:hidden}
 #mm{position:fixed;inset:0;z-index:290;background:var(--c);overflow-y:auto;overscroll-behavior:contain}
 #mm[hidden]{display:none}
 .mmhd{font-size:16px}
-.mmw{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(14px,3vw,28px) 60px;display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)}
+.mmw{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(14px,3vw,28px) 60px;display:flex;flex-direction:column;gap:clamp(22px,3vw,34px)}
 .mmh{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,3vw,36px);align-items:center}
 .mmh h2{font-size:clamp(34px,5vw,60px);line-height:1}
 .mmseg{display:inline-block;background:var(--p);color:var(--w);font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:12px}
@@ -584,6 +584,25 @@ body.igopen{overflow:hidden}
 .mmimgs img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.mmimgs button:hover img{transform:scale(1.05)}
 .mmcta{align-self:center;background:var(--p);color:var(--w);font-weight:800;font-size:18px;border-radius:999px;padding:16px 28px;text-decoration:none}
 .mmk{color:var(--p)}
+.mmver{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mmver figure{margin:0}.mmver .vb{aspect-ratio:4/3;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:12%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+.mmver img{max-width:100%;max-height:100%;object-fit:contain}
+.mmver figcaption{font-size:13px;font-weight:700;margin-top:8px;color:var(--mute)}
+.mmpost{position:relative;justify-content:flex-end;padding:22px;gap:6px}
+.mmpost .pl{position:absolute;top:16%;left:18%;width:64%;height:42%;object-fit:contain}
+.mmpost b{font-size:clamp(24px,2.6vw,30px);line-height:1.05}.mmpost small{opacity:.8}
+.mmcard .b .bl{position:absolute;top:clamp(16px,3vw,28px);left:clamp(16px,3vw,30px);height:32%;max-width:45%;object-fit:contain;object-position:left top}
+#mm .mmw>*{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#mm .mmw>.in{opacity:1;transform:none}
+#mm .mmpal button,#mm .mmver figure{opacity:0;transform:translateY(16px) scale(.94);transition:opacity .45s,transform .55s cubic-bezier(.2,1.3,.3,1)}
+#mm .in .mmpal button,#mm .in .mmver figure{opacity:1;transform:none}
+#mm .in .mmpal button:hover{transform:translateY(-4px)}
+.mmlogo img{animation:mmfl 5s ease-in-out infinite}
+@keyframes mmfl{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.mmcard{animation:mmbob 4s ease-in-out infinite}.mmpost{animation:mmbob 4s ease-in-out -2s infinite}
+@keyframes mmbob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){#mm *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+@media(max-width:760px){.mmver{grid-template-columns:1fr 1fr}.mmver figure:last-child{grid-column:1/-1}}
 #mmToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--k);color:var(--y);font-weight:700;padding:10px 18px;border-radius:999px;z-index:400;opacity:0;transition:opacity .25s;pointer-events:none}
 @media(max-width:760px){.mmh,.mmapp{grid-template-columns:1fr}.mmh .mmlogo{order:-1}.mmpal{grid-template-columns:repeat(2,1fr)}.mmpal button{height:110px}}
 </style>
@@ -804,7 +823,7 @@ addEventListener('hashchange',route);addEventListener('popstate',route);route();
 /* impressos */
 const gals={
  'pr:agendas':['Agendas',5],'pr:calendarios':['Calendários',2],'pr:banners':['Banners e cavaletes',5],'pr:plotagens':['Plotagens e painéis',5],'pr:vouchers':['Vouchers e certificados',7],'pr:panfletos':['Panfletos e flyers',6],
- 'id:sabor-e-brasa':['Sabor & Brasa',12],'id:nucleo':['Núcleo Contabilidade',14],'id:kombi-do-kebab':['Kombi do Kebab',11],'id:flor-e-alma':['Flor & Alma Boutique',11],'id:cred-business':['Cred Business',12],'id:lara':['Lara Bella Shoes',3],'id:teddy-hype':['Teddy Hype',2]};
+ 'id:sabor-e-brasa':['Sabor & Brasa',12],'id:nucleo':['Núcleo Contabilidade',14],'id:kombi-do-kebab':['Kombi do Kebab',11],'id:flor-e-alma':['Flor & Alma Boutique',11],'id:cred-business':['Cred Business',12],'id:lara':['Lara Bella Shoes',2],'id:teddy-hype':['Teddy Hype',2]};
 const gUrl=(k,i)=>{const [t,n]=k.split(':');return `img/pf/${t}/${n}/${String(i+1).padStart(2,'0')}.jpg`};
 const prs=[['plotagens','Plotagens'],['panfletos','Panfletos'],['banners','Cavaletes'],['calendarios','Calendários'],['vouchers','Vouchers'],['agendas','Agendas'],['plotagens','Painéis',1]];
 $('#prGrid').innerHTML=prs.slice(0,6).map(([k,t])=>`<button data-gal="pr:${k}" aria-label="Ver ${t}"><img src="${gUrl('pr:'+k,0)}" alt="" loading="lazy"><span>${t}</span></button>`).join('');
@@ -836,25 +855,35 @@ async function palette(srcs){const cv=document.createElement('canvas');cv.width=
 const tc=c=>lum(c)>.6?'#111':'#fff';
 async function mmOpen(k){const [, t, d]=ids.find(v=>v[0]===k);const g=gals['id:'+k];const n=g?g[1]:0;
  mmF=document.activeElement;$('#mmT').textContent=t;$('#mmSeg').textContent=d.split(' · ')[0];$('#mmCN').textContent=t;
- const cov=`img/pf/id/${k}/cover.jpg`;['#mmLogo img','#mmStage img','#mmCard .f img','#mmPost .pt img'].forEach(s=>$(s).src=cov);
+ const cov=`img/pf/id/${k}/cover.jpg`;['#mmLogo img','#mmCard .f img'].forEach(s=>$(s).src=cov);['#mmVpos','#mmVneg','#mmVcol','#mmPost .pl','#mmCard .bl'].forEach(s=>$(s).removeAttribute('src'));
+ mm.querySelectorAll('.mmw>*').forEach(s=>s.classList.remove('in'));requestAnimationFrame(()=>mmIO&&mm.querySelectorAll('.mmw>*').forEach(s=>{mmIO.unobserve(s);mmIO.observe(s)}));
  $('#mmImgs').innerHTML=Array.from({length:n},(_,i)=>`<button type="button" data-gi="${i}" aria-label="Ver peça ${i+1} de ${t}"><img src="${gUrl('id:'+k,i)}" alt="" loading="lazy"></button>`).join('');
  $('#mmImgsS').hidden=!n;$('#mmCard').classList.remove('flip');mm.dataset.k=k;
  mm.hidden=false;mm.scrollTop=0;document.body.classList.add('igopen');$('#mmX').focus();
  const p=await palette([cov,...Array.from({length:Math.min(n,3)},(_,i)=>gUrl('id:'+k,i))]);if(mm.dataset.k!==k)return;
  const nm=['Principal','Apoio','Destaque','Complementar','Base'];
  $('#mmPal').innerHTML=p.all.map((c,i)=>`<button type="button" data-hex="${hx(c)}" style="background:${hx(c)};color:${tc(c)}">${hx(c)}<small>${nm[i]} · RGB ${c.join(' ')}</small></button>`).join('');
- const bgs=[['Claro','#FFFFFF'],['Creme','#FAF6EC'],['Cor principal',hx(p.main)],['Cor de apoio',hx(p.alt)],['Escuro','#111111']];
- $('#mmBgBtns').innerHTML=bgs.map(([l,c],i)=>`<button type="button" data-bg="${c}" class="${i==2?'on':''}">${l}</button>`).join('');$('#mmStage').style.background=hx(p.main);
- const b=$('#mmCard .b');b.style.background=hx(p.main);b.style.color=tc(p.main);
- const pb=$('#mmPost .pb');pb.style.background=hx(p.main);pb.style.color=tc(p.main);
- const cornerBg=await (async()=>{const im=await loadI(cov);const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.drawImage(im,0,0,4,4);const d=x.getImageData(0,0,1,1).data;return hx([d[0],d[1],d[2]])})();$('#mmPost .pt').style.background=cornerBg}
+ const M=hx(p.main);$('#mmVcolBg').style.background=M;
+ const b=$('#mmCard .b');b.style.background=M;b.style.color=tc(p.main);
+ const po=$('#mmPost');po.style.background=M;po.style.color=tc(p.main);
+ const v=await mono(cov,MC[k]);if(mm.dataset.k!==k||!v)return;const lt=tc(p.main)==='#fff'?v.w:v.k;
+ $('#mmVpos').src=v.k;$('#mmVneg').src=v.w;$('#mmVcol').src=lt;$('#mmPost .pl').src=lt;$('#mmCard .bl').src=lt}
+const MC={'kombi-do-kebab':{r:[.3,.08,.7,.95],t:50},'nucleo':{r:[0,0,1,.82]}};
+async function mono(src,cf={}){const im=await loadI(src);if(!im)return null;const r=cf.r||[0,0,1,.88],T=cf.t||28,sw=im.naturalWidth*(r[2]-r[0]),sh=im.naturalHeight*(r[3]-r[1]);const W=Math.round(Math.min(900,sw)),H=Math.round(sh*W/sw);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,im.naturalWidth*r[0],im.naturalHeight*r[1],sw,sh,0,0,W,H);const id=x.getImageData(0,0,W,H),d=id.data;
+ const cs=[[2,2],[W-3,2],[2,H-3],[W-3,H-3]].map(([a,b])=>{const o=(b*W+a)*4;return[d[o],d[o+1],d[o+2]]});const bg=[0,1,2].map(i=>cs.reduce((s,c)=>s+c[i],0)/4);
+ const al=new Uint8ClampedArray(W*H);let x0=W,y0=H,x1=0,y1=0;
+ for(let y=0;y<H;y++)for(let X=0;X<W;X++){const o=(y*W+X)*4,dd=Math.hypot(d[o]-bg[0],d[o+1]-bg[1],d[o+2]-bg[2]);const a=Math.max(0,Math.min(255,(dd-T)*4));al[y*W+X]=a;if(a>120){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}}
+ if(x1<=x0)return null;const pd=6;x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(W-1,x1+pd);y1=Math.min(H-1,y1+pd);const w=x1-x0+1,hh=y1-y0+1;
+ const mk=v=>{const o=document.createElement('canvas');o.width=w;o.height=hh;const ox=o.getContext('2d'),od=ox.createImageData(w,hh);for(let y=0;y<hh;y++)for(let X=0;X<w;X++){const q=(y*w+X)*4;od.data[q]=od.data[q+1]=od.data[q+2]=v;od.data[q+3]=al[(y+y0)*W+X+x0]}ox.putImageData(od,0,0);return o.toDataURL('image/png')};
+ return{k:mk(17),w:mk(255)}}
+const mmIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.mmpal button,.mmver figure').forEach((b,i)=>b.style.transitionDelay=i*70+'ms');mmIO.unobserve(e.target)}}),{root:document.getElementById('mm'),threshold:.15}):null;
 const mmClose=()=>{mm.hidden=true;document.body.classList.remove('igopen');mmF&&mmF.focus()};
 const toast=s=>{const t=$('#mmToast');t.textContent=s;t.style.opacity=1;clearTimeout(t._t);t._t=setTimeout(()=>t.style.opacity=0,1400)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(b){e.preventDefault();mmOpen(b.dataset.mm)}});
 $('#mmX').addEventListener('click',mmClose);$('#mmCta').addEventListener('click',mmClose);
 $('#mmCard').addEventListener('click',()=>$('#mmCard').classList.toggle('flip'));
 mm.addEventListener('click',e=>{const h=e.target.closest('[data-hex]');if(h){navigator.clipboard&&navigator.clipboard.writeText(h.dataset.hex).catch(()=>{});toast('Cor '+h.dataset.hex+' copiada')}
- const bg=e.target.closest('[data-bg]');if(bg){$('#mmStage').style.background=bg.dataset.bg;mm.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('on',x===bg))}
  const gi=e.target.closest('[data-gi]');if(gi){gOpen('id:'+mm.dataset.k);gShow(+gi.dataset.gi)}});
 addEventListener('keydown',e=>{if(!mm.hidden&&gal.hidden&&e.key==='Escape')mmClose()});
 
