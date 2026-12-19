@@ -641,6 +641,53 @@ body.igopen{overflow:hidden}
 #mmToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--k);color:var(--y);font-weight:700;padding:10px 18px;border-radius:999px;z-index:400;opacity:0;transition:opacity .25s;pointer-events:none}
 @media(max-width:760px){.mmh,.mmapp{grid-template-columns:1fr}.mmh .mmlogo{order:-1}.mmpal{grid-template-columns:repeat(2,1fr)}.mmpal button{height:110px}}
 </style>
+
+<div id="sysx" hidden role="dialog" aria-modal="true" aria-labelledby="sxT"><div class="sxb">
+<div class="sxh"><div><small>Exemplo · dados fictícios</small><h3 id="sxT"></h3></div><button type="button" id="sxX" aria-label="Fechar exemplo">✕</button></div>
+<div class="sxm" id="sxM"></div>
+<div class="sxf"><a class="btn" id="sxW" target="_blank" rel="noopener">Quero um assim →</a><span>Tudo pode ser adaptado ao seu negócio.</span></div>
+</div></div>
+<style>
+#sysx{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+#sysx[hidden]{display:none}
+.sxb{background:var(--c);color:var(--k);border-radius:26px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px;animation:sxin .35s cubic-bezier(.2,1.2,.3,1)}
+@keyframes sxin{from{transform:translateY(20px) scale(.96);opacity:0}}
+.sxh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sxh small{font-size:12px;font-weight:700;color:var(--p)}
+.sxh h3{font-size:24px;margin-top:2px}
+#sxX{border:0;background:var(--k);color:var(--y);width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
+.sxm{margin:16px 0;background:#fff;border-radius:18px;padding:16px;box-shadow:inset 0 0 0 1px #eee6d6;font-size:14px}
+.sxf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sxf .btn{background:var(--p);color:var(--w)}
+.sxf span{font-size:12px;color:var(--mute)}
+.sxr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f1ece0}
+.sxr:last-child{border-bottom:0}
+.sxr b{font-weight:700}.sxr small{display:block;color:var(--mute);font-size:12px}
+.sxq{display:flex;align-items:center;gap:6px}
+.sxq button,.sxadd{border:0;width:28px;height:28px;border-radius:50%;background:var(--y);font-weight:800;cursor:pointer;font-size:15px;color:var(--k)}
+.sxadd{background:var(--p);color:#fff}
+.sxtot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:12px 14px;background:var(--k);color:var(--y);border-radius:14px;font-weight:800}
+.sxbar{height:8px;border-radius:9px;background:#f1ece0;overflow:hidden;width:90px}.sxbar i{display:block;height:100%;background:#2bb673;border-radius:9px;transition:width .3s}
+.sxbar.low i{background:var(--p)}
+.sxwarn{font-size:11px;font-weight:800;color:var(--p)}
+.sxkpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sxkpi div{background:var(--c);border-radius:12px;padding:10px}.sxkpi small{font-size:11px;color:var(--mute);display:block}.sxkpi b{font-size:16px}
+.sxch{display:flex;align-items:flex-end;gap:8px;height:110px;padding:8px 4px 0}
+.sxch div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;height:100%}
+.sxch i{display:block;border-radius:6px 6px 2px 2px}.sxch span{font-size:10px;text-align:center;color:var(--mute)}
+.sxcat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sxcat div{background:var(--c);border-radius:14px;padding:10px;text-align:center}
+.sxcat .im{height:70px;border-radius:10px;margin-bottom:8px;display:grid;place-items:center;font-size:30px}
+.sxcat button{margin-top:6px;border:0;background:var(--k);color:var(--y);border-radius:99px;padding:6px 12px;font:700 12px inherit;font-family:inherit;cursor:pointer}
+.sxcalc label{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}
+.sxcalc input[type=number]{width:100%;border:1.5px solid #e6dfcf;border-radius:10px;padding:9px 12px;font:600 15px inherit;font-family:inherit}
+.sxcalc input[type=range]{width:100%;accent-color:var(--p)}
+.sxdoc{border:1.5px solid #eee6d6;border-radius:14px;padding:14px}
+.sxdoc .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sxdoc .lg{background:var(--y);border-radius:8px;padding:4px 10px;font-weight:800;font-size:12px}
+.sy{cursor:pointer}
+@media(max-width:700px){.sxb{padding:16px;border-radius:20px}.sxh h3{font-size:20px}.sxm{padding:12px;font-size:13px}}
+</style>
 <div id="mmToast" aria-live="polite"></div>
 <style>
 #marcas .strip{display:flex;flex-direction:column;gap:10px}
@@ -1093,8 +1140,24 @@ const sys=[['orc','Gerador de propostas','Monte orçamentos e propostas bonitas 
 ['fin','Controle financeiro','Entradas, saídas e relatórios simples para enxergar o caixa do mês.','organizar as finanças'],
 ['fidel','Catálogo de produtos','Vitrine online com preços e botão de pedido, fácil de atualizar.','um catálogo de produtos'],
 ['dash','Calculadora e painel','Calculadora de preços ou painel com os números do negócio, do jeito que você usa.','uma calculadora de preços']];
-$('#sysGrid').innerHTML=sys.map(([k,t,d])=>`<a class="sy rv" target="_blank" rel="noopener" href="https://wa.me/5511967763544?text=${encodeURIComponent(`Olá, Marreko! Quero um sistema de ${t.toLowerCase()}.`)}"><svg viewBox="0 0 48 48" aria-hidden="true">${si[k]}</svg><b>${t}</b><span>${d}</span><em>Quero esse →</em></a>`).join('');
+$('#sysGrid').innerHTML=sys.map(([k,t,d])=>`<a class="sy rv" data-k="${k}" target="_blank" rel="noopener" href="https://wa.me/5511967763544?text=${encodeURIComponent(`Olá, Marreko! Quero um sistema de ${t.toLowerCase()}.`)}"><svg viewBox="0 0 48 48" aria-hidden="true">${si[k]}</svg><b>${t}</b><span>${d}</span><em>Ver exemplo →</em></a>`).join('');
 document.querySelectorAll('#sysGrid .rv').forEach(e=>rvObs.observe(e));
+/* exemplos de sistemas */
+{const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sx=$('#sysx'),M=$('#sxM');let sxF=null;
+const ex={
+orc:()=>{const it=[['Criação de logo',1,450],['Posts para Instagram',8,60],['Site institucional',1,1800]];const r=()=>{M.innerHTML=`<div class="sxdoc"><div class="hd"><span class="lg">SUA EMPRESA</span><small>Proposta #125 · Cliente: Padaria Pão Bom</small></div>${it.map((x,i)=>`<div class="sxr"><div><b>${x[0]}</b><small>${brl(x[2])} cada</small></div><div class="sxq"><button data-i="${i}" data-d="-1" aria-label="Menos">−</button><b>${x[1]}</b><button data-i="${i}" data-d="1" aria-label="Mais">+</button></div></div>`).join('')}<div class="sxtot"><span>Total</span><span>${brl(it.reduce((s,x)=>s+x[1]*x[2],0))}</span></div></div>`};r();M.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const x=it[b.dataset.i];x[1]=Math.max(0,x[1]+ +b.dataset.d);r()}},
+pedidos:()=>{const it=[['🍔','X-Burguer da casa','Pão brioche, carne 150 g e cheddar',29.9],['🍟','Batata rústica','Porção para 2',18],['🥤','Refrigerante lata','350 ml',7],['🍰','Brownie com sorvete','Sobremesa da casa',16.5]];const c=it.map(()=>0);const r=()=>{const n=c.reduce((a,b)=>a+b,0),t=c.reduce((s,q,i)=>s+q*it[i][3],0);M.innerHTML=it.map((x,i)=>`<div class="sxr"><div style="display:flex;gap:10px;align-items:center"><span style="font-size:26px">${x[0]}</span><div><b>${x[1]}</b><small>${x[2]} · ${brl(x[3])}</small></div></div><div class="sxq">${c[i]?`<button data-i="${i}" data-d="-1" aria-label="Tirar">−</button><b>${c[i]}</b>`:''}<button class="sxadd" data-i="${i}" data-d="1" aria-label="Adicionar">+</button></div></div>`).join('')+`<div class="sxtot"><span>🛒 ${n} ${n===1?'item':'itens'}</span><span>${brl(t)} · Pedir no WhatsApp</span></div>`};r();M.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;c[b.dataset.i]=Math.max(0,c[b.dataset.i]+ +b.dataset.d);r()}},
+estoque:()=>{const it=[['Camiseta básica P',42,60],['Camiseta básica M',8,60],['Boné preto',23,40],['Caneca personalizada',3,30]];const r=()=>{M.innerHTML=it.map((x,i)=>{const low=x[1]<=x[2]*.15;return `<div class="sxr"><div><b>${x[0]}</b><small>${x[1]} em estoque ${low?'<span class="sxwarn">· acabando!</span>':''}</small></div><div class="sxq"><span class="sxbar ${low?'low':''}"><i style="width:${Math.min(100,x[1]/x[2]*100)}%"></i></span><button data-i="${i}" data-d="-1" aria-label="Saída">−</button><button data-i="${i}" data-d="5" aria-label="Entrada">+</button></div></div>`}).join('')+`<p style="font-size:12px;color:var(--mute);margin-top:10px">Use − para registrar uma venda e + para uma entrada de 5 unidades.</p>`};r();M.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const x=it[b.dataset.i];x[1]=Math.max(0,x[1]+ +b.dataset.d);r()}},
+fin:()=>{const ms={Out:[[18,11],[22,13],[15,12],[27,14]],Nov:[[21,12],[19,15],[26,13],[31,16]]};let m='Nov';const r=()=>{const d=ms[m],e=d.reduce((s,x)=>s+x[0],0)*1000,s=d.reduce((a,x)=>a+x[1],0)*1000;M.innerHTML=`<div style="display:flex;gap:6px;margin-bottom:10px">${Object.keys(ms).map(k=>`<button data-m="${k}" style="border:0;border-radius:99px;padding:6px 12px;font:700 12px Gilroy,Arial;cursor:pointer;background:${k===m?'var(--k)':'var(--c)'};color:${k===m?'var(--y)':'var(--k)'}">${k}</button>`).join('')}</div><div class="sxkpi"><div><small>Entradas</small><b style="color:#2bb673">${brl(e)}</b></div><div><small>Saídas</small><b style="color:var(--p)">${brl(s)}</b></div><div><small>Saldo</small><b>${brl(e-s)}</b></div></div><div class="sxch">${d.map((x,i)=>`<div><div style="display:flex;gap:3px;align-items:flex-end;flex:1"><i style="flex:1;height:${x[0]*2.6}px;background:#2bb673"></i><i style="flex:1;height:${x[1]*2.6}px;background:var(--p)"></i></div><span>Sem ${i+1}</span></div>`).join('')}</div>`};r();M.onclick=e=>{const b=e.target.closest('[data-m]');if(b){m=b.dataset.m;r()}}},
+fidel:()=>{const it=[['👟','Tênis casual',189.9,'#FFE500'],['👜','Bolsa de couro',249,'#FFD1E4'],['🧢','Boné aba reta',69.9,'#E8F7EF'],['🕶️','Óculos de sol',129,'#EDE7FF']];M.innerHTML=`<div class="sxcat">${it.map(x=>`<div><div class="im" style="background:${x[3]}">${x[0]}</div><b>${x[1]}</b><br><small>${brl(x[2])}</small><br><button type="button" class="sxped">Pedir</button></div>`).join('')}</div>`;M.onclick=e=>{const b=e.target.closest('.sxped');if(b){b.textContent='✓ Pedido no WhatsApp';b.style.background='var(--p)';b.style.color='#fff'}}},
+dash:()=>{M.innerHTML=`<div class="sxcalc"><label for="sxc1">Custo do produto (R$)</label><input id="sxc1" type="number" value="40" min="0"><label for="sxc2">Despesas e taxas (%)</label><input id="sxc2" type="number" value="12" min="0"><label for="sxc3">Margem de lucro: <span id="sxc3v">35</span>%</label><input id="sxc3" type="range" min="5" max="100" value="35"><div class="sxtot"><span>Preço sugerido</span><span id="sxcp"></span></div><p id="sxcl" style="font-size:12px;color:var(--mute);margin-top:8px"></p></div>`;const u=()=>{const c=+$('#sxc1').value||0,t=+$('#sxc2').value||0,m=+$('#sxc3').value;$('#sxc3v').textContent=m;const p=c*(1+m/100)/(1-Math.min(t,90)/100);$('#sxcp').textContent=brl(p);$('#sxcl').textContent=`Lucro por venda: ${brl(c*m/100)}`};M.oninput=u;M.onclick=null;u()}};
+const open=k=>{const s=sys.find(x=>x[0]===k);sxF=document.activeElement;$('#sxT').textContent=s[1];$('#sxW').href=`https://wa.me/5511967763544?text=${encodeURIComponent(`Olá, Marreko! Vi o exemplo de ${s[1].toLowerCase()} no site e quero um para o meu negócio.`)}`;M.onclick=null;M.oninput=null;ex[k]();sx.hidden=false;document.body.classList.add('igopen');$('#sxX').focus()};
+const close=()=>{sx.hidden=true;document.body.classList.remove('igopen');sxF&&sxF.focus()};
+$('#sysGrid').addEventListener('click',e=>{const a=e.target.closest('.sy');if(!a)return;e.preventDefault();open(a.dataset.k)});
+$('#sxX').addEventListener('click',close);sx.addEventListener('click',e=>{if(e.target===sx)close()});
+addEventListener('keydown',e=>{if(!sx.hidden&&e.key==='Escape')close()});}
+
 const runSys=async()=>{const w=$('#sysW');if(RM)return;let i=0;while(true){await sleep(1800);const cur=w.textContent;for(let k=cur.length;k>=0;k--){w.textContent=cur.slice(0,k);await sleep(22)}i=(i+1)%sys.length;await typeIn(w,sys[i][3],55)}};
 whenSeen($('#sysQ'),runSys,.4);
 /* CRM demo */
