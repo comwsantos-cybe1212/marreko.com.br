@@ -996,7 +996,7 @@ const mkRow=el=>{if(!el||el.closest('.hwrap'))return;el.classList.add('hrow');el
  w.querySelector('.l').onclick=()=>el.scrollBy({left:-el.clientWidth*.8,behavior:'smooth'});w.querySelector('.r').onclick=()=>el.scrollBy({left:el.clientWidth*.8,behavior:'smooth'})};
 ['#idGrid','#siteGrid','#igGrid'].forEach(q=>mkRow($(q)));document.querySelectorAll('.vrow').forEach(mkRow);
 /* video rows: fill width */
-const fitRows=()=>document.querySelectorAll('#vdGrid .hrow').forEach(r=>{const n=r.children.length,cw=r.clientWidth,g=parseFloat(getComputedStyle(r).columnGap)||16,t=innerWidth<700?135:Math.min(190,Math.max(140,cw/8));const k=Math.max(2,Math.round((cw+g)/(t+g)));const w=n<=k?(cw-g*(n-1))/n:(cw-g*(k-1))/(k+.35);r.style.setProperty('--hw',w+'px');r.dispatchEvent(new Event('scroll'))});
+const fitRows=()=>document.querySelectorAll('#vdGrid .hrow').forEach(r=>{const n=r.children.length,cw=r.clientWidth,g=parseFloat(getComputedStyle(r).columnGap)||16,t=innerWidth<700?92:Math.min(190,Math.max(140,cw/8));const k=Math.max(2,Math.round((cw+g)/(t+g)));const w=n<=k?(cw-g*(n-1))/n:(cw-g*(k-1))/(k+.35);r.style.setProperty('--hw',w+'px');r.dispatchEvent(new Event('scroll'))});
 fitRows();addEventListener('resize',fitRows);
 
 
@@ -1022,7 +1022,7 @@ const lists={d:rest,f:formiga};
 $('#mcGrid').innerHTML=`<div class="mtop">${top4.map(k=>brands.find(b=>b[0]===k)).map(b=>`<div class="mc big"><img src="img/clientes/${b[0]}.png" alt="${esc(b[1])}" loading="lazy"></div>`).join('')}</div>${mset('d')}<div class="fgm"><div class="fgh"><img src="img/clientes/formiga-mascote.png" alt="Formiga Digital"><div><h3>Empresas atendidas através da <span>FORMIGA DIGITAL</span></h3></div></div>${mset('f')}</div>`;
 let mcols=0;
 const layM=()=>{document.querySelectorAll('.mset').forEach(st=>{const L=lists[st.dataset.l],g=st.querySelector('.mall'),r=st.querySelector('.mrow');
- const w=st.clientWidth,gap=10,cols=Math.max(1,Math.floor((w+gap)/(118+gap)));
+ const w=st.clientWidth,gap=10,cols=Math.max(1,Math.floor((w+gap)/((innerWidth<700?70:118)+gap)));
  if(st.dataset.c==cols)return;st.dataset.c=cols;
  const rem=L.length%cols;let nG=rem?Math.max(0,L.length-cols-rem):L.length;
  g.innerHTML=L.slice(0,nG).map(tile).join('');r.innerHTML=L.slice(nG).map(tile).join('');
@@ -1198,5 +1198,99 @@ let tm=null;const io=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(t
 #topo h2{text-align:center}
 </style>
 <style>.hsd{font-weight:400!important;letter-spacing:.28em!important;font-size:clamp(16px,2.2vw,32px)!important;margin:clamp(4px,.6vw,10px) 0 clamp(18px,2.4vw,32px)!important;padding-left:.28em!important}</style>
+<style>
+/* ===== Mobile compacto (só celular) ===== */
+@media(max-width:700px){
+section{padding-top:46px!important;padding-bottom:46px!important}
+h2{font-size:clamp(25px,7.4vw,31px)!important;line-height:1.06!important}
+section p{font-size:14px}
+/* serviços */
+#servicos .cards,.svcs{gap:8px!important}
+/* vídeos */
+#vdGrid{padding:14px 12px 8px!important;border-radius:20px}
+#vdGrid .vcat{font-size:17px!important;margin:18px 0 8px!important;padding-top:16px}
+#vdGrid .vcat small{font-size:12px!important}
+#vdGrid .vd .t.vt{font-size:9.5px!important;padding:3px 7px 3px 5px!important;top:5px;left:5px}
+#vdGrid .vd .t.vt i{width:11px!important;height:11px!important}
+#vdGrid .vd{border-radius:12px}
+#vdGrid .vd.out .t{font-size:10px!important}
+.vhint{font-size:11px!important;padding:5px 10px 5px 6px!important;margin-bottom:10px!important}
+/* google lado a lado */
+#google .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;gap:12px!important;align-items:start}
+#google h2{font-size:22px!important}
+#google .wrap>div:first-child>p{font-size:12.5px!important;margin-top:10px!important}
+.gl{margin-top:14px!important;gap:9px!important}
+.gl li{gap:8px!important}.gl li span{font-size:11.5px;line-height:1.35}
+.gl li b{width:22px!important;height:22px!important;font-size:11px!important}
+.gm{zoom:.5;min-height:440px}
+#google .wrap>div:last-child>p{font-size:10px!important}
+/* sites lado a lado */
+#sites .sh{grid-template-columns:1fr 1fr!important;gap:12px!important;align-items:center;margin-bottom:16px!important}
+#sites .sh h2{font-size:22px!important}
+#sites .sh>p{font-size:12.5px!important}
+#siteGrid{--hw:62vw!important}
+/* identidades: destaque lado a lado */
+.idhero{grid-template-columns:.9fr 1.1fr!important;gap:12px!important;padding:12px!important;border-radius:20px!important;margin-bottom:26px!important}
+.iht0{font-size:10px!important;padding:4px 8px!important}
+.iht h3{font-size:18px!important;margin:8px 0 6px!important}
+.iht p{font-size:11.5px!important}
+.iht ul{display:none!important}
+.ihb{font-size:11px!important;padding:8px 12px!important;margin-top:8px}
+#idGrid{--hw:44vw!important}
+.idsub{font-size:17px!important}
+/* impressos lado a lado */
+.prw{grid-template-columns:1fr 1fr!important;gap:12px!important;align-items:center}
+.prw h2{font-size:22px!important}
+.prw>div:first-child>p{font-size:12px!important}
+.prl2{grid-template-columns:1fr!important;gap:5px!important;margin-top:10px!important}
+.prl2 li{font-size:11px!important;gap:6px!important}.prl2 svg{width:15px!important;height:15px!important}
+.prc{gap:5px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* sistemas */
+.sysEnd.top{padding:18px!important;border-radius:20px!important;margin-bottom:24px!important}
+.sysEnd p{font-size:13px!important}.sysEnd h3{font-size:30px!important}
+.sysEnd .btn{padding:10px 16px!important;font-size:13px!important}
+.sysTop{grid-template-columns:1fr 1fr!important;gap:12px!important;margin-top:0!important;align-items:center}
+#sysQ{font-size:20px!important}
+.sysTop .lead{font-size:12px!important}
+.dash{zoom:.5}
+#sysGrid{grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:20px!important}
+#sysGrid>*{padding:12px!important;border-radius:16px!important}
+#sysGrid b,#sysGrid h4,#sysGrid h3{font-size:13.5px!important;margin:6px 0 4px!important}
+#sysGrid p,#sysGrid span{font-size:11px!important;line-height:1.35}
+#sysGrid svg{width:24px!important;height:24px!important}
+#sysGrid em{font-size:11px!important}
+/* marcas: logos pequenos */
+#marcas .mc{height:46px!important;padding:6px!important;border-radius:10px!important}
+#marcas .mc img{max-height:26px!important}
+#marcas .mtop{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+#marcas .mtop .mc{height:52px!important}
+#marcas .mall{gap:6px!important}
+#marcas .mrow .mc{height:46px!important}
+#marcas .fgh{padding:10px!important}
+#marcas .fgh img{width:34px!important;height:34px!important}
+#marcas .fgh h3{font-size:13px!important}
+/* quem somos: pato pequeno ao lado, sem frases */
+.qwrap{grid-template-columns:.7fr 1.3fr!important;gap:14px!important;align-items:start}
+.qduck{padding-top:0!important}
+.qbubble{display:none!important}
+#qPet{inset:0 0 0!important}
+.qduck svg{width:100%!important}
+.qtxt h2{font-size:24px!important;margin-bottom:8px!important}
+.qtxt p{font-size:12.5px!important;margin-bottom:8px!important}
+.qh{font-size:16px!important;margin:12px 0 8px!important}
+.qsteps{grid-template-columns:1fr!important;gap:6px!important}
+.qduck{display:block!important}
+.qduck svg{display:block;width:100%!important;max-width:100%!important;height:auto!important;margin:0!important}
+#marcas .mall{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.qsteps li{padding:10px!important;gap:8px!important;border-radius:14px!important}
+.qsteps b{width:24px!important;height:24px!important;font-size:12px!important}
+.qsteps strong{font-size:13px!important}.qsteps span{font-size:11px!important;line-height:1.35!important}
+/* dica do instagram */
+.ighint{right:auto!important;left:10%!important;top:44%!important}
+.ighint svg{width:24px!important;height:24px!important}
+.ighint b{font-size:11px!important;padding:6px 10px!important;margin-top:18px!important}
+}
+
+</style>
 </body>
 </html>
