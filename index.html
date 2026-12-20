@@ -47,7 +47,7 @@ section{padding:clamp(56px,7vw,96px) 0}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
 :focus-visible{outline:3px solid var(--p);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
 
 .eb{display:none!important}
 
@@ -325,13 +325,13 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 @keyframes bfPop{0%,8%{transform:rotate(-6deg) scale(0)}14%,70%{transform:rotate(-6deg) scale(1)}78%,100%{transform:rotate(-6deg) scale(0)}}
 @media(max-width:700px){
 #byko-faixa{padding:14px 0}
-#byko-faixa .bf{grid-template-columns:1fr;position:relative;gap:0}
+#byko-faixa .bf{grid-template-columns:minmax(0,1fr) clamp(76px,22vw,104px);position:relative;gap:14px;align-items:center}
 #byko-faixa .bf-tx{padding-right:0}
 #byko-faixa .bf-live{font-size:11px;letter-spacing:0;white-space:nowrap;margin:0 0 4px}
-#byko-faixa h2{font-size:24px;margin:0 0 10px;padding-right:76px}
-#byko-faixa .bf-byko{position:absolute;right:4px;top:-2px;width:62px;animation:none}
-#byko-faixa .bf-tile{border-radius:18px;box-shadow:0 0 0 3px var(--y),0 6px 14px rgba(0,0,0,.4)}
-#byko-faixa .bf-bub{display:none}
+#byko-faixa h2{font-size:24px;margin:0 0 10px;padding-right:0}
+#byko-faixa .bf-byko{position:relative;right:auto;top:auto;width:100%;margin-right:4px}
+#byko-faixa .bf-tile{border-radius:22px;box-shadow:0 0 0 3px var(--y),0 6px 14px rgba(0,0,0,.4)}
+#byko-faixa .bf-bub{left:-8px;top:-10px;font-size:11px;padding:4px 9px}
 #byko-faixa form.bf-form{padding:5px 5px 5px 16px}
 #byko-faixa .bf-field input{height:42px!important;font-size:16px!important}
 #byko-faixa .bf-ph{font-size:16px}
@@ -361,7 +361,7 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 <script>
 (function(){
 var I=document.getElementById('bfI'),F=document.getElementById('bfField'),T=document.getElementById('bfTw'),f=document.getElementById('bfForm');
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,P=['Faça uma pergunta','Tire suas dúvidas aqui'],pi=0,ci=0,del=false,stop=false,tm;
+var RM=false,P=['Faça uma pergunta','Tire suas dúvidas aqui'],pi=0,ci=0,del=false,stop=false,tm;
 function tick(){if(stop)return;var w=P[pi];if(!del){ci++;T.textContent=w.slice(0,ci);if(ci===w.length){del=true;tm=setTimeout(tick,1800);return}tm=setTimeout(tick,60)}else{ci--;T.textContent=w.slice(0,ci);if(ci===0){del=false;pi=(pi+1)%P.length;tm=setTimeout(tick,350);return}tm=setTimeout(tick,28)}}
 if(RM){T.textContent=P[0]}else{tick()}
 function sync(){F.classList.toggle('hide',document.activeElement===I||I.value.length>0)}
@@ -533,13 +533,13 @@ var im=document.querySelectorAll('#bfTile img'),k=0;if(!RM&&im.length>1)setInter
 </div></section>
 <style>
 #mascote{background:var(--y);padding-bottom:0!important}
-#mascote .mwrap{align-items:end}
+#mascote .mwrap{align-items:start}#mascote .mtx{align-self:start;margin-top:clamp(-24px,-2vw,0px)}#mascote .mtx2{align-self:start}
 #mascote .mhi{font-size:22px;margin:0 0 12px}
 #mascote .mli{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 32px}#mascote .mli li{background:none;box-shadow:none;border-radius:0;padding:0 0 0 16px;font-size:16px;font-weight:700;position:relative}#mascote .mli li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#000}
 #mascote .mw{background:transparent;box-shadow:inset 0 0 0 2px #000}
 #mascote .mfaixa{background:#F40871;margin-top:clamp(36px,5vw,64px);overflow:hidden;padding:clamp(8px,1.4vw,18px) 0}
 #mascote .mtrack{display:flex;width:max-content;animation:mqv 50s linear infinite}
-#mascote .mfaixa:hover .mtrack{animation-play-state:paused}
+@media(hover:hover){#mascote .mfaixa:hover .mtrack{animation-play-state:paused}}
 #mascote .mtrack img{flex:none;width:clamp(150px,15vw,230px);height:auto;aspect-ratio:800/710;margin:0 -10px;-webkit-mask-image:radial-gradient(ellipse at center,#000 60%,transparent 76%);mask-image:radial-gradient(ellipse at center,#000 60%,transparent 76%)}
 @keyframes mqv{to{transform:translateX(-50%)}}
 </style>
@@ -549,7 +549,6 @@ var im=document.querySelectorAll('#bfTile img'),k=0;if(!RM&&im.length>1)setInter
 <h2 class="mh">Criamos o <span class="pk">mascote</span> da sua marca.</h2>
 </div>
 <div class="mtx2">
-<p class="mhi">Prazer, <b>Byko</b>. <small>(lê-se Bico)</small></p>
 <p class="mp">Um personagem dá rosto e voz para a sua marca. Ele aparece nos posts, no site, nas figurinhas do WhatsApp e vira aquele amigo que o cliente lembra. A gente cria do zero: nome, personalidade e várias poses.</p>
 <ul class="mli"><li>Nome e personalidade</li><li>Poses em 3D</li><li>Figurinhas</li><li>Site e redes</li></ul>
 <div class="mbts"><a class="mbtn mk" href="https://wa.me/5511988336672?text=Oi%2C%20Marreko%21%20Quero%20criar%20um%20mascote%20para%20a%20minha%20marca." target="_blank" rel="noopener">Quero um mascote</a><a class="mbtn mw" href="https://marrekomanualdamarca.vercel.app/#byko" target="_blank" rel="noopener">Entenda a ideia do nosso mascote ↗</a></div>
@@ -803,7 +802,7 @@ body.igopen{overflow:hidden}
 @keyframes mmfl{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 .mmcard{animation:mmbob 4s ease-in-out infinite}.mmpost{animation:mmbob 4s ease-in-out -2s infinite}
 @keyframes mmbob{0%,100%{translate:0 0}50%{translate:0 -8px}}
-@media(prefers-reduced-motion:reduce){#mm *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+
 @media(max-width:760px){.mmver{grid-template-columns:1fr 1fr}}
 #mmToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--k);color:var(--y);font-weight:700;padding:10px 18px;border-radius:999px;z-index:400;opacity:0;transition:opacity .25s;pointer-events:none}
 @media(max-width:760px){.mmh,.mmapp{grid-template-columns:1fr}.mmh .mmlogo{order:-1}.mmpal{grid-template-columns:repeat(2,1fr)}.mmpal button{height:110px}}
@@ -962,7 +961,7 @@ footer a{color:var(--y)}
 {
 const Y='#FFE500',P='#FF2D87',K='#000',W='#fff';const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=false;
 let n=0;const duck=(c=P,fg=W)=>{const id='d'+(n++);return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#${id})"><rect width="200" height="200" fill="${c}"/><path d="M19.4 83H56.2V116.5A36 36 0 0 1 19.4 83Z" fill="${Y}"/><path d="M62.8 121.4V88A50.15 50 0 0 1 163.1 88V121.4Z" fill="${fg}"/><circle cx="92.1" cy="89.6" r="15.7" fill="#000"/><circle cx="92.1" cy="89.6" r="8.7" fill="${fg}"/><path d="M62.8 130.9H220V220H95C72 195 62.8 172 62.8 150Z" fill="${fg}"/><path d="M89.2 155.7H220V220H140C112 205 92 182 89.2 155.7Z" fill="${c}"/></g></svg>`};
 
 /* ===== animated duck (same timeline as the brand manual) ===== */
@@ -1142,7 +1141,7 @@ pin:'<path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="#FF2D87"/><ci
 phone:'<rect x="6" y="2" width="12" height="20" rx="3" fill="#FF2D87"/><rect x="8.5" y="5" width="7" height="11" rx="1" fill="#fff"/><circle cx="12" cy="18.6" r="1.2" fill="#FFE500"/>',
 spark:'<path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z" fill="#FF2D87"/><circle cx="12" cy="12" r="2.6" fill="#FFE500"/>'};
 const vIco=d=>{const k=d.toLowerCase();const n=k.includes('narr')?'mic':k.includes('letter')?'pen':k.includes('gastro')?'food':k.includes('unbox')?'gift':k.includes('evento')?'pin':k.includes('site')?'phone':k.includes('motion')?'spark':'box';return `<i aria-hidden="true"><svg viewBox="0 0 24 24">${VI[n]}</svg></i>`};
-const vcats=[['Lettering e motion','texto em movimento que vende',['MOTION',['rl/maggenta-DdCDy7','Maggenta Brindes','Lettering'],['rl/maggenta-DcbmKC','Maggenta Brindes','Lettering'],['rl/maggenta-Db5rLq','Maggenta Brindes','Lettering'],['rl/maggenta-Dbni3N','Maggenta Brindes','Lettering'],['maggenta-brindes','Maggenta Brindes','Motion de produto'],['rl/gira-Dah6WT','Restaurante Gira Brasil','Lettering']]],['Narrados','voz e roteiro que prendem do início ao fim',[['rl/stockcar-2','Stock Autoservice','Reels narrado'],['rl/stockcar-1','Stock Autoservice','Reels narrado'],['anuncio-intersticial','Anúncio intersticial','Motion narrado'],['rl/gira-DbAfUP','Restaurante Gira Brasil','Reels narrado'],['rl/gira-DasNte','Restaurante Gira Brasil','Reels narrado'],['rl/maggenta-DctLmr','Maggenta Brindes','Cobertura de evento'],['rl/maggenta-DcR5Kq','Maggenta Brindes','Cobertura de evento']]],['Produtos e movimento','o produto como protagonista',[['rl/maggenta-DZNELa','Maggenta Brindes','Produto'],['rl/maggenta-DbGFIt','Maggenta Brindes','Produto'],['rl/maggenta-DZGHWN','Maggenta Brindes','Produto'],['rl/maggenta-DczB5r','Maggenta Brindes','Unboxing'],['rl/gira-DbLHJr','Restaurante Gira Brasil','Gastronomia'],['rl/gira-Da2gtv','Restaurante Gira Brasil','Gastronomia'],['rl/maggenta-DXy30f','Maggenta Brindes','Produto'],['rl/maggenta-Dah6Xq','Maggenta Brindes','Produto'],['maggenta-site','Maggenta','Site no celular']]]];
+const vcats=[['Lettering e motion','texto em movimento que vende',['MOTION',['rl/maggenta-DdCDy7','Maggenta Brindes','Lettering'],['rl/maggenta-DcbmKC','Maggenta Brindes','Lettering'],['rl/maggenta-Db5rLq','Maggenta Brindes','Lettering'],['rl/maggenta-Dbni3N','Maggenta Brindes','Lettering'],['maggenta-brindes','Maggenta Brindes','Motion de produto'],['rl/gira-Dah6WT','Restaurante Gira Brasil','Lettering']]],['Narrados','voz e roteiro que prendem do início ao fim',[['rl/stockcar-2','Stock Autoservice','Reels narrado'],['rl/stockcar-1','Stock Autoservice','Reels narrado'],['anuncio-intersticial','Anúncio intersticial','Motion narrado'],['rl/gira-DbAfUP','Restaurante Gira Brasil','Reels narrado'],['rl/gira-DasNte','Restaurante Gira Brasil','Reels narrado'],['rl/gira-Da2gtv','Restaurante Gira Brasil','Reels narrado'],['rl/maggenta-DcR5Kq','Maggenta Brindes','Cobertura de evento']]],['Produtos e movimento','o produto como protagonista',[['rl/maggenta-DZNELa','Maggenta Brindes','Produto'],['rl/maggenta-DbGFIt','Maggenta Brindes','Produto'],['rl/maggenta-DZGHWN','Maggenta Brindes','Produto'],['rl/maggenta-DczB5r','Maggenta Brindes','Unboxing'],['rl/gira-DbLHJr','Restaurante Gira Brasil','Gastronomia'],['rl/maggenta-DXy30f','Maggenta Brindes','Produto'],['rl/maggenta-Dah6Xq','Maggenta Brindes','Produto'],['maggenta-site','Maggenta','Site no celular']]]];
 const vids=[];
 $('#vdGrid').innerHTML=`<div class="vhint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><circle cx="5" cy="3" r="3.2" fill="none" stroke="#FFE500" stroke-width="1.6" class="vclk"/></svg>Clique em um vídeo para assistir com som</div>`+vcats.map(([t,d,l])=>`<h3 class="vcat">${t}<small>${d}</small></h3><div class="hrow vrow">${l.map(v=>{if(v==='MOTION')return `<div class="vd out"><span class="t">Motion · Marreko</span></div>`;const i=vids.push(v)-1,[f,tt,dd]=v;return `<button class="vd" data-v="${i}" style="background:#111 url(vid/${f}.jpg) center/cover" aria-label="Assistir ${esc(tt)} em tela cheia"><video src="vid/${f}.mp4" poster="vid/${f}.jpg" muted loop playsinline preload="none"></video><span class="t vt">${vIco(dd)}${esc(dd)}</span></button>`}).join('')}</div>`).join('');
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!RM)v.play().catch(()=>{});else v.pause()}),{threshold:.6});
@@ -1326,7 +1325,7 @@ let tm=null;const io=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(t
 .vhint .vclk{transform-origin:5px 3px;animation:vring 1.8s ease-out infinite}
 @keyframes vtap{0%,100%{transform:translate(0,0)}40%{transform:translate(-3px,-3px)}50%{transform:translate(-3px,-3px) scale(.9)}60%{transform:translate(-3px,-3px)}}
 @keyframes vring{0%,45%{opacity:0;transform:scale(.3)}55%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
-@media(prefers-reduced-motion:reduce){.vhint svg,.vhint .vclk{animation:none}}
+
 #vdGrid .vhint+.vcat{margin-top:16px}
 </style>
 <style>
