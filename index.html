@@ -323,7 +323,24 @@ body.open #menu{transform:none;visibility:visible}body.open #shade{opacity:1;poi
 @keyframes bfPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%,100%{box-shadow:0 0 0 9px rgba(37,211,102,0)}}
 @keyframes bfBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
 @keyframes bfPop{0%,8%{transform:rotate(-6deg) scale(0)}14%,70%{transform:rotate(-6deg) scale(1)}78%,100%{transform:rotate(-6deg) scale(0)}}
-@media(max-width:700px){#byko-faixa .bf{grid-template-columns:1fr;position:relative}#byko-faixa .bf-byko{position:absolute;right:22px;top:2px;width:80px}#byko-faixa .bf-tile{border-radius:22px}#byko-faixa .bf-bub{display:none}#byko-faixa .bf-tx{padding-right:96px}#byko-faixa form.bf-form{padding-left:18px}#byko-faixa form.bf-form button{padding:0 18px!important}#byko-faixa form.bf-form button b{display:none}#byko-faixa .bf-field input,#byko-faixa .bf-ph{font-size:16px}}
+@media(max-width:700px){
+#byko-faixa{padding:14px 0}
+#byko-faixa .bf{grid-template-columns:1fr;position:relative;gap:0}
+#byko-faixa .bf-tx{padding-right:0}
+#byko-faixa .bf-live{font-size:11px;letter-spacing:0;white-space:nowrap;margin:0 0 4px}
+#byko-faixa h2{font-size:24px;margin:0 0 10px;padding-right:76px}
+#byko-faixa .bf-byko{position:absolute;right:4px;top:-2px;width:62px;animation:none}
+#byko-faixa .bf-tile{border-radius:18px;box-shadow:0 0 0 3px var(--y),0 6px 14px rgba(0,0,0,.4)}
+#byko-faixa .bf-bub{display:none}
+#byko-faixa form.bf-form{padding:5px 5px 5px 16px}
+#byko-faixa .bf-field input{height:42px!important;font-size:16px!important}
+#byko-faixa .bf-ph{font-size:16px}
+#byko-faixa form.bf-form button{min-height:42px!important;padding:0 16px!important}
+#byko-faixa form.bf-form button b{display:none}
+#byko-faixa .bf-chips{flex-wrap:nowrap;overflow-x:auto;margin-top:10px;gap:6px;scrollbar-width:none}
+#byko-faixa .bf-chips::-webkit-scrollbar{display:none}
+#byko-faixa .bf-chips button{flex:none;padding:5px 11px;font-size:12.5px;white-space:nowrap}
+}
 /* galeria do Byko em fundo rosa */
 #mascote .mgal figure{background:#F5086F;padding:0;overflow:hidden;position:relative;border-radius:22px}
 #mascote .mgal img{height:auto;aspect-ratio:768/682;object-fit:cover}
@@ -515,10 +532,10 @@ var im=document.querySelectorAll('#bfTile img'),k=0;if(!RM&&im.length>1)setInter
 <div class="prc rv" id="prGrid"></div></div>
 </div></section>
 <style>
-#mascote{background:var(--c);padding-bottom:0}
+#mascote{background:var(--y);padding-bottom:0!important}
 #mascote .mwrap{align-items:end}
 #mascote .mhi{font-size:22px;margin:0 0 12px}
-#mascote .mli li{box-shadow:inset 0 0 0 2px #000;background:transparent}
+#mascote .mli{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 32px}#mascote .mli li{background:none;box-shadow:none;border-radius:0;padding:0 0 0 16px;font-size:16px;font-weight:700;position:relative}#mascote .mli li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#000}
 #mascote .mw{background:transparent;box-shadow:inset 0 0 0 2px #000}
 #mascote .mfaixa{background:#F40871;margin-top:clamp(36px,5vw,64px);overflow:hidden;padding:clamp(8px,1.4vw,18px) 0}
 #mascote .mtrack{display:flex;width:max-content;animation:mqv 50s linear infinite}
